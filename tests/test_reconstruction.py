@@ -10,7 +10,7 @@ from pathlib import Path
 import torch
 
 from score_guidance.families import objects
-from score_guidance.report import summarize
+from score_guidance.report import per_object, summarize
 from score_guidance.scene import SEEN, Scene
 from score_guidance.solver import linearize, project
 
@@ -44,6 +44,25 @@ class ReconstructionTest(unittest.TestCase):
         step = project(H, expected, 100)
         actual = step + 100 * (H @ step.unsqueeze(-1)).squeeze(-1)
         torch.testing.assert_close(actual, expected, rtol=1e-8, atol=1e-9)
+
+    def test_paired_ablations(self):
+        source = Path(__file__).resolve().parents[1] / "results"
+        with (source / "results.csv").open() as f:
+            keyed = {
+                (r["family"], r["views"], r["id"], r["rig"], r["method"], r["seed"]): r
+                for r in csv.DictReader(f)
+            }
+        for n, expected in [("1", (36, 36, 32)), ("2", (35, 36, 36))]:
+            data = per_object(keyed, ("chair", "table", "shelf"), n, "held_mse")
+            changes = [
+                ("residual_only", "residual"),
+                ("raw", "projected"),
+                ("projected", "residual"),
+            ]
+            counts = tuple(
+                sum(v < u for u, v in zip(data[a], data[b])) for a, b in changes
+            )
+            self.assertEqual(counts, expected)
 
     def test_reference_summary(self):
         source = Path(__file__).resolve().parents[1] / "results"

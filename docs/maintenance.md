@@ -6,7 +6,7 @@
 
 | 要做的事 | 入口 |
 |---|---|
-| 检查渲染导数、联合更新方程及参考数据汇总 | `python -m unittest discover -s tests -v` |
+| 检查渲染导数、联合更新方程、配对消融与参考数据汇总 | `python -m unittest discover -s tests -v` |
 | 训练两个网络并运行主实验、模板对照、汇总和绘图 | `python -m score_guidance` |
 | 完整运行后只重建汇总表和图片 | `python -m score_guidance.report` |
 
@@ -18,7 +18,21 @@
 2. [物体生成](../score_guidance/families.py) 定义训练类别和留出类别。[场景](../score_guidance/scene.py) 定义椅子、相机、几何编码、渲染和解析导数。
 3. [实验](../score_guidance/experiment.py) 的 `main` 固定数据划分，`initialize` 选模板并预热，`run` 遍历相机和方法，`measure` 计算指标。
 4. [求解器](../score_guidance/solver.py) 的 `train` 训练噪声预测器，`linearize` 计算两个矩阵乘积，`project` 求解线性方程，`solve` 实现五种方法。
-5. [报告](../score_guidance/report.py) 的 `summarize` 按物体配对统计，`figure` 从两份状态文件绘制固定样例。
+5. [报告](../score_guidance/report.py) 的 `summarize` 按物体配对统计，`figure` 读取相同的逐物体数据，调用 [绘图模块](../score_guidance/figures.py) 生成对照图。
+
+## 复现图片
+
+首次克隆先运行 `python -m score_guidance`。只重绘时需保留 `outputs/` 中的两份逐样本 CSV 以及 `states.pt` 和 `assisted_states.pt`，再运行 `python -m score_guidance.report`。脚本向 `outputs/figures/` 写入六张 PNG，已发布的版本在 [results/figures](../results/figures)。
+
+| 图片 | 数据与比较 |
+|---|---|
+| `prior.png` | 固定单视角、同一求解器，比较关闭和开启先验 |
+| `ablations.png` | 从主实验 CSV 计算三个训练类别共 36 个物体的配对结果 |
+| `main_1v.png` 和 `main_2v.png` | 训练类别新物体，比较五种方法 |
+| `unseen.png` | 完整留出长凳和梯子，只用训练类别的初始化模板 |
+| `templates.png` | 相同物体、相机和网络，增加目标类别的初始化模板 |
+
+绘图时用 32 × 32 原始分辨率重算每个展示样本的四视角 MSE，与对应 CSV 比对。若数值不一致，先检查状态文件和 CSV 是否来自同一次运行。热图按绝对误差的平方根映射到颜色，所有图片共用 0 到 1 的范围。
 
 ## 核对实验数据
 
@@ -37,8 +51,8 @@
 
 ## 修改后的检查
 
-先运行快速测试，再跑完整实验。相同环境下可用 `diff -u results/summary.csv outputs/summary.csv` 核对。更换数值库或硬件时可能出现浮点差异，应结合分组均值和逐样本结果判断。首次整理时，两份逐样本 CSV、汇总 CSV 和对比图均已逐字节复现。
+先运行快速测试，再跑完整实验。相同环境下可用 `diff -u results/summary.csv outputs/summary.csv` 核对。更换数值库或硬件时可能出现浮点差异，应结合分组均值和逐样本结果判断。
 
-新增方法时同步检查 `experiment.py` 的方法列表和种子规则、`report.py` 中每组记录数与绘图列数，以及 [测试](../tests/test_reconstruction.py) 中的表头和列索引。改变高斯数量或顺序需要同步修改生成器、输入维度与归一化，并重新训练网络。比较新算法时保持原数据划分与相机不变，另存实验结果。
+新增方法时同步检查 `experiment.py` 的方法列表和种子规则、`report.py` 中每组记录数、`figures.py` 中方法名与绘图列数，以及 [测试](../tests/test_reconstruction.py) 中的表头和列索引。改变高斯数量或顺序需要同步修改生成器、输入维度与归一化，并重新训练网络。比较新算法时保持原数据划分与相机不变，另存实验结果。
 
 [算法说明](method.md) · [分类结果](results.md) · [返回首页](../README.md)
