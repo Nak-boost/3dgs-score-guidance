@@ -1,5 +1,9 @@
 # 稀疏视角三维高斯重建中的生成先验
 
+本分支新增 [三阶段实验与自行车点数对照](experiments/README.md)。安装下方依赖后，可用 `python run_experiments.py bike` 或 `python run_experiments.py stages` 复现。每次运行都会在 `outputs/` 下新建独立目录，原始入口仍可使用。
+
+![同一辆自行车的 12、48 和 96 个高斯重建对照](experiments/examples/comparison.png)
+
 **Observability-Aware Generative Priors for Sparse-View 3D Gaussian Reconstruction**
 
 只看一张椅子的正面图，前后两条腿可能完全重合。怎样利用学到的形状规律补全深度，同时保留输入图里已经清楚的结构？

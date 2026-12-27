@@ -37,7 +37,9 @@ def measure(scene, x, views, images, gt, held_images):
 
 
 @torch.no_grad()
-def run(scene, templates, models, assisted=False):
+def run(
+    scene, templates, models, assisted=False, family_filter=None, lam=100.0, rigs=None
+):
     states = {"mean": scene.mean, "templates": templates}
     tag = "assisted_" if assisted else ""
     with (DEST / f"{tag}results.csv").open("w", newline="") as f:
@@ -57,6 +59,8 @@ def run(scene, templates, models, assisted=False):
             ]
         )
         for index, family in enumerate(TRAIN + UNSEEN):
+            if family_filter and family != family_filter:
+                continue
             if assisted and family in TRAIN:
                 continue
             # Privileged diagnostic only. No change to network or normalization.
@@ -69,7 +73,7 @@ def run(scene, templates, models, assisted=False):
             gt = scene.encode(objects(family, COUNT, 31220 + index))
             states[family] = gt
             held_images = scene.render(gt, HELD)[0]
-            for rig, cams in RIGS.items():
+            for rig, cams in (rigs or RIGS).items():
                 assert set(cams).isdisjoint(HELD)
                 for n in (1, 2):
                     views = cams[:n]
@@ -83,7 +87,9 @@ def run(scene, templates, models, assisted=False):
                             pred = (
                                 init
                                 if mode == "start"
-                                else solve(scene, init, views, images, model, mode)
+                                else solve(
+                                    scene, init, views, images, model, mode, lam=lam
+                                )
                             )
                             states[family, rig, n, mode, seed] = pred
                             metrics = measure(

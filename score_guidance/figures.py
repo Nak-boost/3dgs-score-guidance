@@ -59,7 +59,7 @@ def legend(im, y):
 
 def example(states, records, family, n):
     """Return both actual inputs and the first held-out camera at evaluation resolution."""
-    scene = Scene(states["mean"])
+    scene = Scene(states["mean"], SIZE)
     truth = states[family][0]
     inputs = scene.render(truth[None], RIGS["original"][:n])[0].reshape(n, SIZE, SIZE)
     x = torch.stack([truth] + [states[family, "original", n, m, 0][0] for m in MODES])
@@ -101,7 +101,7 @@ def core(examples, path):
         d,
         40,
         96,
-        "One input view. Same starting geometry, residual solver and 24 updates. Only the prior changes.",
+        "One input view. Same starting geometry and residual solver. Only the prior changes.",
         26,
         MUTED,
     )
