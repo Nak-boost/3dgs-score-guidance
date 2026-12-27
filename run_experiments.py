@@ -14,13 +14,15 @@ SCRIPTS = ROOT / "experiments"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("study", choices=["complex", "bike", "stages"])
+    parser.add_argument(
+        "study", choices=["contrast", "paired", "complex", "bike", "stages"]
+    )
     parser.add_argument(
         "--workers",
         type=int,
         choices=(1, 2, 3),
         default=3,
-        help="Concurrent category jobs for the complex comparison",
+        help="Concurrent jobs for the paired or complex comparison",
     )
     args = parser.parse_args()
     out = (
@@ -35,7 +37,18 @@ def main():
     def invoke(*cmd):
         subprocess.run([sys.executable, "-u", *cmd], cwd=out, env=env, check=True)
 
-    if args.study == "complex":
+    if args.study in ("paired", "contrast"):
+        opts = ["--workers", str(args.workers)]
+        invoke(SCRIPTS / "paired_train.py", *opts)
+        for extra in [[], ["--analytic"], ["--retest"]]:
+            invoke(SCRIPTS / "paired_run.py", *opts, *extra)
+        invoke(SCRIPTS / "paired_report.py")
+        if args.study == "contrast":
+            invoke(SCRIPTS / "contrast_extra.py", *opts)
+            invoke(SCRIPTS / "contrast_atlas.py", *opts)
+            invoke(SCRIPTS / "contrast_publish.py")
+            out = out / "contrast"
+    elif args.study == "complex":
         invoke(SCRIPTS / "complex_run.py", "--workers", str(args.workers))
         invoke(SCRIPTS / "complex_report.py")
     elif args.study == "bike":

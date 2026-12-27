@@ -9,7 +9,7 @@ from score_guidance import experiment, solver
 from score_guidance.scene import BASIS, UNIT, D, N, camera
 
 
-def compact(scene, x, views, images):
+def compact(scene, x, views, images, *, gradient_only=False):
     b = len(x)
     g = scene.params(x)
     L = torch.einsum("bnk,kij->bnij", g[:, :, 3:], BASIS)
@@ -21,7 +21,7 @@ def compact(scene, x, views, images):
     )
     U = Q.unsqueeze(2)
     dC = U @ ((U.mT @ BASIS @ U) * F.unsqueeze(2)) @ U.mT
-    H = x.new_zeros(b, D, D)
+    H = None if gradient_only else x.new_zeros(b, D, D)
     grad = x.new_zeros(b, D, 1)
     pixels = len(scene.grid)
     grid = scene.grid.mT.contiguous()
@@ -50,9 +50,10 @@ def compact(scene, x, views, images):
                 1, 2
             )
             diff = 1 - trans - images[sl, k * pixels : (k + 1) * pixels]
-            right = (J @ J.mT).reshape(-1, 5 * N, N, 5).transpose(1, 2) @ T[sl]
-            left = T[sl].mT @ right.transpose(1, 2).reshape(-1, N, 5, D)
-            H[sl] += left.reshape(-1, D, D)
+            if not gradient_only:
+                right = (J @ J.mT).reshape(-1, 5 * N, N, 5).transpose(1, 2) @ T[sl]
+                left = T[sl].mT @ right.transpose(1, 2).reshape(-1, N, 5, D)
+                H[sl] += left.reshape(-1, D, D)
             grad[sl] += (
                 T[sl].mT @ (J @ diff.unsqueeze(-1)).reshape(-1, N, 5, 1)
             ).reshape(-1, D, 1)

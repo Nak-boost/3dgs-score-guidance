@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>传统与创新方法 · 稀疏视角高斯重建图集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f5;font:15px/1.65 "Microsoft YaHei",sans-serif;color:#122d43}
+main,header>div{width:min(1440px,96%);margin:auto}
+header{background:#112d43;color:#fff;padding:22px 0}
+header>div,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2{margin:0;font-size:clamp(21px,2vw,32px);letter-spacing:.5px}
+header small{display:block;color:#bbd1de;font-size:14px;margin-top:4px}
+header a{color:#d9f9f1;text-decoration:none;margin-left:18px}
+button,select,.link{font:inherit;cursor:pointer;background:white;border:1px solid #cfdde2;border-radius:6px;color:#14324c;padding:6px 13px;text-decoration:none}
+button:hover,.link:hover,button.active{background:#007468;color:white;border-color:#007468}
+button:disabled{opacity:.45;cursor:default}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0 14px}
+#filter{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+label{color:#4a6478;font-size:14px}select{margin-left:6px;min-width:78px}
+#filter button{background:none;border:none;color:#007468}#count{margin-left:auto;font-weight:bold}
+article{background:white;padding:16px 20px 20px;border:1px solid #dbe4e8;border-radius:8px}
+.line{margin-bottom:14px}.line select{max-width:100%;width:min(680px,100%);font-weight:bold}
+#photo{width:100%;display:block;cursor:zoom-in}#wrap{display:block;margin:auto;width:min(100%,1280px)}
+#wrap.zoom{width:100%;overflow:auto}#wrap.zoom img{width:1920px;cursor:zoom-out}
+#page{min-width:90px;display:inline-block;text-align:center;font-variant-numeric:tabular-nums}
+h2{font-size:20px;margin:20px 0 5px}
+table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{border-bottom:1px solid #dfe6eb;padding:7px 11px}td:first-child,th:first-child{text-align:left}
+th{background:#edf4f7;font-weight:500}p,footer{color:#536878;margin:8px 0 14px}
+footer{font-size:14px;margin:16px 0 32px}#empty{padding:60px;text-align:center}
+@media(max-width:700px){article{padding:8px}nav{gap:5px}button,select,.link{padding:5px 8px}body{font-size:13px}}
+</style>
+<header><div><div><h1>传统与创新方法 · 三维高斯重建</h1>
+<small>纯光度 Adam　对比　去噪网络先验 + 阻尼 Gauss–Newton　｜　243 张重建对照 · 10 张均值图</small></div>
+<div><a href="group.csv">分组数据</a><a href="comparisons.csv">图片数据</a><a href="README.md">实验说明</a></div></div></header>
+<main>
+<nav id="topics"></nav>
+<div id="filter">
+<label>模型<select id="cats"><option value="">全部</option><option value="bicycle">自行车</option><option value="airplane">客机</option><option value="building">楼阁</option></select></label>
+<label>输入视角<select id="views"><option value="">全部</option><option>1</option><option>2</option></select></label>
+<label>重建高斯数<select id="n"><option value="">全部</option><option>12</option><option>48</option><option>96</option></select></label>
+<label>训练轮数<select id="e"><option value="">全部</option><option>8</option><option>50</option><option>200</option></select></label>
+<label>重建步数<select id="k"><option value="">全部</option><option>6</option><option>12</option><option>24</option></select></label>
+<button id="clear">清除筛选</button><span id="count"></span></div>
+<article id="viewer">
+<div class="line"><select id="which" aria-label="选择对照图"></select>
+<div><button id="prev">← 上一张</button><span id="page"></span><button id="next">下一张 →</button></div>
+<a class="link" target="_blank" id="original">打开原图 ↗</a>
+<a class="link" id="download" download>保存 PNG</a></div>
+<div id="wrap"><img id="photo" alt="重建结果" title="点击按原尺寸查看"></div>
+<div id="group"><h2>对应条件的分组均值</h2>
+<p>图中数字只对应当前样本和相机。下表平均 6 个物体、4 个留出视角，创新方法再平均两个网络种子。正降幅表示创新方法的误差更小。</p>
+<div style="overflow:auto"><table><thead><tr><th>模型</th><th>目标点数</th><th>重建点数</th><th>输入视角</th><th>训练轮数</th><th>重建步数</th><th>噪声 σ</th><th>传统 MSE × 1000</th><th>创新 MSE × 1000</th><th>降幅</th></tr></thead><tbody id="table"></tbody></table></div></div>
+</article>
+<div id="empty" hidden>没有符合全部筛选条件的图片。请清除筛选或切换主题。</div>
+<footer>按 ← → 切图，点击图像放大。筛选保留包含所选条件的整张图。传统方法不训练先验，同一步数下会重复显示对应的 Adam 结果。两种方法共用合成灰度图、正交相机和固定高斯模板。</footer>
+</main>
+<script>
+const data=/*ENTRIES*/, labels=/*LABELS*/;
+const el=id=>document.getElementById(id);
+let topic="models", filtered=[], idx=0;
+const keys=["cats","views","n","e","k"];
+for(const [key,title] of Object.entries({all:"全部",...labels})){
+ const b=document.createElement("button");b.textContent=title;b.dataset.key=key;
+ b.onclick=()=>{topic=key;refresh()};el("topics").append(b)
+}
+function show(n){
+ if(!filtered.length)return;
+ idx=(n+filtered.length)%filtered.length;
+ const obj=filtered[idx];el("which").selectedIndex=idx;
+ el("page").textContent=(idx+1)+" / "+filtered.length;
+ el("wrap").classList.remove("zoom");el("photo").src=obj.file;el("photo").alt=obj.title;
+ el("original").href=el("download").href=obj.file;el("download").download=obj.file.replace("/","_");
+ el("group").hidden=!obj.rows.length;
+ const unique=[...new Set(obj.rows.map(r=>JSON.stringify(r)))].map(s=>JSON.parse(s));
+ el("table").innerHTML=unique.map(r=>"<tr>"+r.map((v,i)=>i===9?'<td style="font-weight:bold;color:'+(v>=0?'#00776c':'#bc4c24')+'">'+(v>0?'+':'')+v.toFixed(1)+'%</td>':"<td>"+v+"</td>").join("")+"</tr>").join("");
+}
+function refresh(){
+ for(const b of el("topics").children)b.classList.toggle("active",b.dataset.key===topic);
+ filtered=data.filter(r=>(topic==="all"||r.topic===topic)&&keys.every(k=>!el(k).value||r[k].map(String).includes(el(k).value)));
+ el("count").textContent=filtered.length+" 张";
+ el("viewer").hidden=!filtered.length;el("empty").hidden=!!filtered.length;
+ el("which").replaceChildren(...filtered.map((r,i)=>new Option(r.title+"　｜　"+r.detail+"　· "+(i+1),String(i))));
+ el("prev").disabled=el("next").disabled=filtered.length<2;show(0);
+}
+for(const k of keys)el(k).onchange=refresh;
+el("clear").onclick=()=>{keys.forEach(k=>el(k).value="");refresh()};
+el("which").onchange=()=>show(el("which").selectedIndex);
+el("prev").onclick=()=>show(idx-1);el("next").onclick=()=>show(idx+1);
+el("photo").onclick=()=>el("wrap").classList.toggle("zoom");
+document.onkeydown=ev=>{if(ev.target.tagName==="SELECT")return;if(ev.key==="ArrowLeft")show(idx-1);if(ev.key==="ArrowRight")show(idx+1)};
+refresh();
+</script>
+</html>

@@ -1,0 +1,116 @@
+{
+  "train": 4388,
+  "validation": 82215,
+  "test": 91027,
+  "count": 6,
+  "seeds": [
+    0,
+    1
+  ],
+  "epochs": [
+    8,
+    50,
+    200
+  ],
+  "budgets": [
+    12,
+    48,
+    96
+  ],
+  "target_budget": [
+    [
+      12,
+      12
+    ],
+    [
+      48,
+      48
+    ],
+    [
+      96,
+      96
+    ],
+    [
+      96,
+      12
+    ],
+    [
+      96,
+      48
+    ],
+    [
+      12,
+      48
+    ]
+  ],
+  "input_size": 48,
+  "held_size": 96,
+  "input_cameras": [
+    [
+      26,
+      13
+    ],
+    [
+      -8,
+      12
+    ]
+  ],
+  "held_cameras": [
+    [
+      -58,
+      20
+    ],
+    [
+      84,
+      7
+    ],
+    [
+      135,
+      28
+    ],
+    [
+      -105,
+      -8
+    ]
+  ],
+  "methods": [
+    "adam",
+    "adam_prior",
+    "gn",
+    "joint"
+  ],
+  "steps": [
+    6,
+    12,
+    24
+  ],
+  "adam_extra": 96,
+  "lr": 0.03,
+  "lam": 10.0,
+  "strength": 0.18,
+  "workers": 3,
+  "torch": "2.7.1+cpu",
+  "retest_seed": 173021,
+  "retest_methods": [
+    "adam",
+    "adam_gauss",
+    "projected",
+    "gn",
+    "gaussian"
+  ],
+  "bootstrap_seed": 229,
+  "bootstrap_draws": 4000,
+  "train_count": 512,
+  "epochs_batch_size": 64,
+  "validation_count": 3,
+  "network_width": 192,
+  "adamw_lr": 0.002,
+  "noise": [
+    0.045,
+    0.7
+  ],
+  "sigma_start": 0.38,
+  "sigma_end": 0.07,
+  "analytic": "empirical covariance",
+  "rendering_scale": 0.4444444444444444
+}
