@@ -1,5 +1,7 @@
 # 稀疏视角三维高斯重建中的生成先验
 
+**[三类模型实验简报](experiments/examples/complex/README.md)** · [分组指标与耗时](experiments/examples/complex/summary.csv) · [逐样本数据](experiments/examples/complex/samples.csv) · [对照图集](experiments/examples/complex/figures/)
+
 本分支新增 [自行车、飞机和建筑物的 12 / 48 / 96 / 192 点对照](experiments/README.md)。安装下方依赖后运行 `python run_experiments.py complex`，在输出目录打开 `index.html` 查看 72 次重建、交互模型和误差图。前期自行车试验和家具三阶段实验分别使用 `bike` 和 `stages`。每次运行都会在 `outputs/` 下新建独立目录。
 
 ![自行车、飞机和建筑物的四档点数重建对照](experiments/examples/complex/figures/overview.png)
