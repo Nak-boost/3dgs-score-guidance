@@ -1,0 +1,5408 @@
+[
+ {
+  "file": "budget/bicycle_v1.png",
+  "topic": "budget",
+  "title": "自行车   /   重建高斯数",
+  "detail": "目标 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12,
+   48,
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "complexity/bicycle_v1.png",
+  "topic": "complexity",
+  "title": "自行车   /   目标复杂度",
+  "detail": "重建 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "matched/bicycle_v1.png",
+  "topic": "matched",
+  "title": "自行车   /   目标与预算同步变化",
+  "detail": "1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12,
+   48,
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/bicycle_v1_k6.png",
+  "topic": "noise",
+  "title": "自行车   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/bicycle_v1_k12.png",
+  "topic": "noise",
+  "title": "自行车   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/bicycle_v1_k24.png",
+  "topic": "noise",
+  "title": "自行车   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v1_n12_k6.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v1_n12_k12.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v1_n12_k24.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/bicycle_v1_n12_e8.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 8 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/bicycle_v1_n12_e50.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 50 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/bicycle_v1_n12_e200.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/bicycle_v1_n12.png",
+  "topic": "camera",
+  "title": "自行车   /   四个留出视角",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/bicycle_v1_n12_s1.png",
+  "topic": "sample",
+  "title": "自行车   /   测试样本",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/bicycle_v1_n12_s4.png",
+  "topic": "sample",
+  "title": "自行车   /   测试样本",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v1_n48_k6.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v1_n48_k12.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v1_n48_k24.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/bicycle_v1_n48_e8.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 8 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/bicycle_v1_n48_e50.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 50 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/bicycle_v1_n48_e200.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/bicycle_v1_n48.png",
+  "topic": "camera",
+  "title": "自行车   /   四个留出视角",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/bicycle_v1_n48_s1.png",
+  "topic": "sample",
+  "title": "自行车   /   测试样本",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/bicycle_v1_n48_s4.png",
+  "topic": "sample",
+  "title": "自行车   /   测试样本",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v1_n96_k6.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v1_n96_k12.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v1_n96_k24.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/bicycle_v1_n96_e8.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 8 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/bicycle_v1_n96_e50.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 50 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/bicycle_v1_n96_e200.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/bicycle_v1_n96.png",
+  "topic": "camera",
+  "title": "自行车   /   四个留出视角",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/bicycle_v1_n96_s1.png",
+  "topic": "sample",
+  "title": "自行车   /   测试样本",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/bicycle_v1_n96_s4.png",
+  "topic": "sample",
+  "title": "自行车   /   测试样本",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "budget/bicycle_v2.png",
+  "topic": "budget",
+  "title": "自行车   /   重建高斯数",
+  "detail": "目标 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12,
+   48,
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "complexity/bicycle_v2.png",
+  "topic": "complexity",
+  "title": "自行车   /   目标复杂度",
+  "detail": "重建 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "matched/bicycle_v2.png",
+  "topic": "matched",
+  "title": "自行车   /   目标与预算同步变化",
+  "detail": "2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12,
+   48,
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/bicycle_v2_k6.png",
+  "topic": "noise",
+  "title": "自行车   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/bicycle_v2_k12.png",
+  "topic": "noise",
+  "title": "自行车   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/bicycle_v2_k24.png",
+  "topic": "noise",
+  "title": "自行车   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v2_n12_k6.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v2_n12_k12.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v2_n12_k24.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/bicycle_v2_n12_e8.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 8 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/bicycle_v2_n12_e50.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 50 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/bicycle_v2_n12_e200.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/bicycle_v2_n12.png",
+  "topic": "camera",
+  "title": "自行车   /   四个留出视角",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/bicycle_v2_n12_s1.png",
+  "topic": "sample",
+  "title": "自行车   /   测试样本",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/bicycle_v2_n12_s4.png",
+  "topic": "sample",
+  "title": "自行车   /   测试样本",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v2_n48_k6.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v2_n48_k12.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v2_n48_k24.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/bicycle_v2_n48_e8.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 8 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/bicycle_v2_n48_e50.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 50 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/bicycle_v2_n48_e200.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/bicycle_v2_n48.png",
+  "topic": "camera",
+  "title": "自行车   /   四个留出视角",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/bicycle_v2_n48_s1.png",
+  "topic": "sample",
+  "title": "自行车   /   测试样本",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/bicycle_v2_n48_s4.png",
+  "topic": "sample",
+  "title": "自行车   /   测试样本",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v2_n96_k6.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v2_n96_k12.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/bicycle_v2_n96_k24.png",
+  "topic": "epochs",
+  "title": "自行车   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/bicycle_v2_n96_e8.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 8 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/bicycle_v2_n96_e50.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 50 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/bicycle_v2_n96_e200.png",
+  "topic": "steps",
+  "title": "自行车   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/bicycle_v2_n96.png",
+  "topic": "camera",
+  "title": "自行车   /   四个留出视角",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/bicycle_v2_n96_s1.png",
+  "topic": "sample",
+  "title": "自行车   /   测试样本",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/bicycle_v2_n96_s4.png",
+  "topic": "sample",
+  "title": "自行车   /   测试样本",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/bicycle_n12_k6.png",
+  "topic": "views",
+  "title": "自行车   /   输入视角数",
+  "detail": "目标与重建均 12 点   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/bicycle_n12_k12.png",
+  "topic": "views",
+  "title": "自行车   /   输入视角数",
+  "detail": "目标与重建均 12 点   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/bicycle_n12_k24.png",
+  "topic": "views",
+  "title": "自行车   /   输入视角数",
+  "detail": "目标与重建均 12 点   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/bicycle_n48_k6.png",
+  "topic": "views",
+  "title": "自行车   /   输入视角数",
+  "detail": "目标与重建均 48 点   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/bicycle_n48_k12.png",
+  "topic": "views",
+  "title": "自行车   /   输入视角数",
+  "detail": "目标与重建均 48 点   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/bicycle_n48_k24.png",
+  "topic": "views",
+  "title": "自行车   /   输入视角数",
+  "detail": "目标与重建均 48 点   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/bicycle_n96_k6.png",
+  "topic": "views",
+  "title": "自行车   /   输入视角数",
+  "detail": "目标与重建均 96 点   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/bicycle_n96_k12.png",
+  "topic": "views",
+  "title": "自行车   /   输入视角数",
+  "detail": "目标与重建均 96 点   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/bicycle_n96_k24.png",
+  "topic": "views",
+  "title": "自行车   /   输入视角数",
+  "detail": "目标与重建均 96 点   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "bicycle"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "budget/airplane_v1.png",
+  "topic": "budget",
+  "title": "客机   /   重建高斯数",
+  "detail": "目标 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12,
+   48,
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "complexity/airplane_v1.png",
+  "topic": "complexity",
+  "title": "客机   /   目标复杂度",
+  "detail": "重建 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "matched/airplane_v1.png",
+  "topic": "matched",
+  "title": "客机   /   目标与预算同步变化",
+  "detail": "1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12,
+   48,
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/airplane_v1_k6.png",
+  "topic": "noise",
+  "title": "客机   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/airplane_v1_k12.png",
+  "topic": "noise",
+  "title": "客机   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/airplane_v1_k24.png",
+  "topic": "noise",
+  "title": "客机   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v1_n12_k6.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v1_n12_k12.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v1_n12_k24.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/airplane_v1_n12_e8.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 8 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/airplane_v1_n12_e50.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 50 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/airplane_v1_n12_e200.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/airplane_v1_n12.png",
+  "topic": "camera",
+  "title": "客机   /   四个留出视角",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/airplane_v1_n12_s1.png",
+  "topic": "sample",
+  "title": "客机   /   测试样本",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/airplane_v1_n12_s4.png",
+  "topic": "sample",
+  "title": "客机   /   测试样本",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v1_n48_k6.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v1_n48_k12.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v1_n48_k24.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/airplane_v1_n48_e8.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 8 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/airplane_v1_n48_e50.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 50 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/airplane_v1_n48_e200.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/airplane_v1_n48.png",
+  "topic": "camera",
+  "title": "客机   /   四个留出视角",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/airplane_v1_n48_s1.png",
+  "topic": "sample",
+  "title": "客机   /   测试样本",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/airplane_v1_n48_s4.png",
+  "topic": "sample",
+  "title": "客机   /   测试样本",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v1_n96_k6.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v1_n96_k12.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v1_n96_k24.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/airplane_v1_n96_e8.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 8 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/airplane_v1_n96_e50.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 50 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/airplane_v1_n96_e200.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/airplane_v1_n96.png",
+  "topic": "camera",
+  "title": "客机   /   四个留出视角",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/airplane_v1_n96_s1.png",
+  "topic": "sample",
+  "title": "客机   /   测试样本",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/airplane_v1_n96_s4.png",
+  "topic": "sample",
+  "title": "客机   /   测试样本",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "budget/airplane_v2.png",
+  "topic": "budget",
+  "title": "客机   /   重建高斯数",
+  "detail": "目标 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12,
+   48,
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "complexity/airplane_v2.png",
+  "topic": "complexity",
+  "title": "客机   /   目标复杂度",
+  "detail": "重建 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "matched/airplane_v2.png",
+  "topic": "matched",
+  "title": "客机   /   目标与预算同步变化",
+  "detail": "2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12,
+   48,
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/airplane_v2_k6.png",
+  "topic": "noise",
+  "title": "客机   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/airplane_v2_k12.png",
+  "topic": "noise",
+  "title": "客机   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/airplane_v2_k24.png",
+  "topic": "noise",
+  "title": "客机   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v2_n12_k6.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v2_n12_k12.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v2_n12_k24.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/airplane_v2_n12_e8.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 8 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/airplane_v2_n12_e50.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 50 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/airplane_v2_n12_e200.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/airplane_v2_n12.png",
+  "topic": "camera",
+  "title": "客机   /   四个留出视角",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/airplane_v2_n12_s1.png",
+  "topic": "sample",
+  "title": "客机   /   测试样本",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/airplane_v2_n12_s4.png",
+  "topic": "sample",
+  "title": "客机   /   测试样本",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v2_n48_k6.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v2_n48_k12.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v2_n48_k24.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/airplane_v2_n48_e8.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 8 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/airplane_v2_n48_e50.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 50 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/airplane_v2_n48_e200.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/airplane_v2_n48.png",
+  "topic": "camera",
+  "title": "客机   /   四个留出视角",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/airplane_v2_n48_s1.png",
+  "topic": "sample",
+  "title": "客机   /   测试样本",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/airplane_v2_n48_s4.png",
+  "topic": "sample",
+  "title": "客机   /   测试样本",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v2_n96_k6.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v2_n96_k12.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/airplane_v2_n96_k24.png",
+  "topic": "epochs",
+  "title": "客机   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/airplane_v2_n96_e8.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 8 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/airplane_v2_n96_e50.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 50 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/airplane_v2_n96_e200.png",
+  "topic": "steps",
+  "title": "客机   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/airplane_v2_n96.png",
+  "topic": "camera",
+  "title": "客机   /   四个留出视角",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/airplane_v2_n96_s1.png",
+  "topic": "sample",
+  "title": "客机   /   测试样本",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/airplane_v2_n96_s4.png",
+  "topic": "sample",
+  "title": "客机   /   测试样本",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/airplane_n12_k6.png",
+  "topic": "views",
+  "title": "客机   /   输入视角数",
+  "detail": "目标与重建均 12 点   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/airplane_n12_k12.png",
+  "topic": "views",
+  "title": "客机   /   输入视角数",
+  "detail": "目标与重建均 12 点   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/airplane_n12_k24.png",
+  "topic": "views",
+  "title": "客机   /   输入视角数",
+  "detail": "目标与重建均 12 点   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/airplane_n48_k6.png",
+  "topic": "views",
+  "title": "客机   /   输入视角数",
+  "detail": "目标与重建均 48 点   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/airplane_n48_k12.png",
+  "topic": "views",
+  "title": "客机   /   输入视角数",
+  "detail": "目标与重建均 48 点   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/airplane_n48_k24.png",
+  "topic": "views",
+  "title": "客机   /   输入视角数",
+  "detail": "目标与重建均 48 点   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/airplane_n96_k6.png",
+  "topic": "views",
+  "title": "客机   /   输入视角数",
+  "detail": "目标与重建均 96 点   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/airplane_n96_k12.png",
+  "topic": "views",
+  "title": "客机   /   输入视角数",
+  "detail": "目标与重建均 96 点   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/airplane_n96_k24.png",
+  "topic": "views",
+  "title": "客机   /   输入视角数",
+  "detail": "目标与重建均 96 点   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "budget/building_v1.png",
+  "topic": "budget",
+  "title": "楼阁   /   重建高斯数",
+  "detail": "目标 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12,
+   48,
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "complexity/building_v1.png",
+  "topic": "complexity",
+  "title": "楼阁   /   目标复杂度",
+  "detail": "重建 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "matched/building_v1.png",
+  "topic": "matched",
+  "title": "楼阁   /   目标与预算同步变化",
+  "detail": "1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12,
+   48,
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/building_v1_k6.png",
+  "topic": "noise",
+  "title": "楼阁   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/building_v1_k12.png",
+  "topic": "noise",
+  "title": "楼阁   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/building_v1_k24.png",
+  "topic": "noise",
+  "title": "楼阁   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v1_n12_k6.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v1_n12_k12.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v1_n12_k24.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/building_v1_n12_e8.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 8 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/building_v1_n12_e50.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 50 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/building_v1_n12_e200.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/building_v1_n12.png",
+  "topic": "camera",
+  "title": "楼阁   /   四个留出视角",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/building_v1_n12_s1.png",
+  "topic": "sample",
+  "title": "楼阁   /   测试样本",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/building_v1_n12_s4.png",
+  "topic": "sample",
+  "title": "楼阁   /   测试样本",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v1_n48_k6.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v1_n48_k12.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v1_n48_k24.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/building_v1_n48_e8.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 8 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/building_v1_n48_e50.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 50 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/building_v1_n48_e200.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/building_v1_n48.png",
+  "topic": "camera",
+  "title": "楼阁   /   四个留出视角",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/building_v1_n48_s1.png",
+  "topic": "sample",
+  "title": "楼阁   /   测试样本",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/building_v1_n48_s4.png",
+  "topic": "sample",
+  "title": "楼阁   /   测试样本",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v1_n96_k6.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v1_n96_k12.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v1_n96_k24.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/building_v1_n96_e8.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 8 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/building_v1_n96_e50.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 50 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/building_v1_n96_e200.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/building_v1_n96.png",
+  "topic": "camera",
+  "title": "楼阁   /   四个留出视角",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/building_v1_n96_s1.png",
+  "topic": "sample",
+  "title": "楼阁   /   测试样本",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/building_v1_n96_s4.png",
+  "topic": "sample",
+  "title": "楼阁   /   测试样本",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "budget/building_v2.png",
+  "topic": "budget",
+  "title": "楼阁   /   重建高斯数",
+  "detail": "目标 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12,
+   48,
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "complexity/building_v2.png",
+  "topic": "complexity",
+  "title": "楼阁   /   目标复杂度",
+  "detail": "重建 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "matched/building_v2.png",
+  "topic": "matched",
+  "title": "楼阁   /   目标与预算同步变化",
+  "detail": "2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12,
+   48,
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/building_v2_k6.png",
+  "topic": "noise",
+  "title": "楼阁   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/building_v2_k12.png",
+  "topic": "noise",
+  "title": "楼阁   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "noise/building_v2_k24.png",
+  "topic": "noise",
+  "title": "楼阁   /   输入图像加噪",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v2_n12_k6.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v2_n12_k12.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v2_n12_k24.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/building_v2_n12_e8.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 8 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/building_v2_n12_e50.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 50 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/building_v2_n12_e200.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/building_v2_n12.png",
+  "topic": "camera",
+  "title": "楼阁   /   四个留出视角",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/building_v2_n12_s1.png",
+  "topic": "sample",
+  "title": "楼阁   /   测试样本",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/building_v2_n12_s4.png",
+  "topic": "sample",
+  "title": "楼阁   /   测试样本",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v2_n48_k6.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v2_n48_k12.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v2_n48_k24.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/building_v2_n48_e8.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 8 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/building_v2_n48_e50.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 50 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/building_v2_n48_e200.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/building_v2_n48.png",
+  "topic": "camera",
+  "title": "楼阁   /   四个留出视角",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/building_v2_n48_s1.png",
+  "topic": "sample",
+  "title": "楼阁   /   测试样本",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/building_v2_n48_s4.png",
+  "topic": "sample",
+  "title": "楼阁   /   测试样本",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v2_n96_k6.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   重建 6 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v2_n96_k12.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   重建 12 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "epochs/building_v2_n96_k24.png",
+  "topic": "epochs",
+  "title": "楼阁   /   先验训练轮数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   重建 24 步   /   Adam 不训练先验",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   8,
+   50,
+   200
+  ]
+ },
+ {
+  "file": "steps/building_v2_n96_e8.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 8 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   8
+  ]
+ },
+ {
+  "file": "steps/building_v2_n96_e50.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 50 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   50
+  ]
+ },
+ {
+  "file": "steps/building_v2_n96_e200.png",
+  "topic": "steps",
+  "title": "楼阁   /   重建迭代步数",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6,
+   12,
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "camera/building_v2_n96.png",
+  "topic": "camera",
+  "title": "楼阁   /   四个留出视角",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/building_v2_n96_s1.png",
+  "topic": "sample",
+  "title": "楼阁   /   测试样本",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "sample/building_v2_n96_s4.png",
+  "topic": "sample",
+  "title": "楼阁   /   测试样本",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/building_n12_k6.png",
+  "topic": "views",
+  "title": "楼阁   /   输入视角数",
+  "detail": "目标与重建均 12 点   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/building_n12_k12.png",
+  "topic": "views",
+  "title": "楼阁   /   输入视角数",
+  "detail": "目标与重建均 12 点   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/building_n12_k24.png",
+  "topic": "views",
+  "title": "楼阁   /   输入视角数",
+  "detail": "目标与重建均 12 点   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/building_n48_k6.png",
+  "topic": "views",
+  "title": "楼阁   /   输入视角数",
+  "detail": "目标与重建均 48 点   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/building_n48_k12.png",
+  "topic": "views",
+  "title": "楼阁   /   输入视角数",
+  "detail": "目标与重建均 48 点   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/building_n48_k24.png",
+  "topic": "views",
+  "title": "楼阁   /   输入视角数",
+  "detail": "目标与重建均 48 点   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/building_n96_k6.png",
+  "topic": "views",
+  "title": "楼阁   /   输入视角数",
+  "detail": "目标与重建均 96 点   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/building_n96_k12.png",
+  "topic": "views",
+  "title": "楼阁   /   输入视角数",
+  "detail": "目标与重建均 96 点   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "views/building_n96_k24.png",
+  "topic": "views",
+  "title": "楼阁   /   输入视角数",
+  "detail": "目标与重建均 96 点   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "building"
+  ],
+  "views": [
+   1,
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v1_n12_k6.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v1_n12_k12.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v1_n12_k24.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 12 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v2_n12_k6.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v2_n12_k12.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v2_n12_k24.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 12 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   12
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v1_n48_k6.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v1_n48_k12.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v1_n48_k24.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 48 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v2_n48_k6.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v2_n48_k12.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v2_n48_k24.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 48 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   48
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v1_n96_k6.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v1_n96_k12.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v1_n96_k24.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 96 点   /   1 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   1
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v2_n96_k6.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 6 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   6
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v2_n96_k12.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 12 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   12
+  ],
+  "e": [
+   200
+  ]
+ },
+ {
+  "file": "models/v2_n96_k24.png",
+  "topic": "models",
+  "title": "不同模型   /   传统与创新方法",
+  "detail": "目标与重建均 96 点   /   2 个输入视角   /   训练 200 轮   /   重建 24 步",
+  "cats": [
+   "airplane",
+   "bicycle",
+   "building"
+  ],
+  "views": [
+   2
+  ],
+  "n": [
+   96
+  ],
+  "k": [
+   24
+  ],
+  "e": [
+   200
+  ]
+ }
+]

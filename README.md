@@ -1,5 +1,23 @@
 # 稀疏视角三维高斯重建中的生成先验
 
+## 传统 Adam 与生成先验联合优化
+
+[四页实验简报](experiments/examples/paired/report.pdf) · [40 页精选图集](experiments/examples/contrast/highlights.pdf) · [按条件看图](experiments/examples/contrast/) · [216 组数据](experiments/examples/contrast/group.csv)
+
+| 实验问题 | 数据与图表 |
+|---|---|
+| 先验和求解器分别贡献多少？ | [配对降幅和置信区间](experiments/examples/paired/effects.csv) · [分组统计](experiments/examples/paired/summary.csv) · [独立复验](experiments/examples/paired/retest_summary.csv) |
+| 目标复杂度、高斯数、训练和迭代步数怎样影响结果？ | [10 张均值图](experiments/examples/contrast/charts/) · [243 张对照图的逐行数据](experiments/examples/contrast/comparisons.csv) |
+| 如何核对或复现结果？ | [主实验原始记录](experiments/examples/paired/samples.csv) · [补充记录](experiments/examples/contrast/extra.csv) · [复现与数据说明](experiments/examples/contrast/README.md) |
+
+下载仓库后，在浏览器打开 `experiments/examples/contrast/index.html` 即可离线筛选。重新生成全套图表请运行 `python run_experiments.py contrast`。传统基线使用同一合成灰度渲染器、固定高斯数量和光度 Adam，未包含动态增密与剪枝。
+
+运行 `python run_experiments.py paired`，在自行车、客机、楼阁上固定初始化，交叉比较纯光度 Adam、Adam 加去噪网络、阻尼 Gauss–Newton 和网络联合求解。三档目标细节与点数匹配、24 步更新时，联合方法相对 Adam 的单、双视角留出误差下降 24.5% 和 45.7%。固定求解器后，网络的作用随细节和视角变化。另附解析先验的独立复验。此组使用新测试种子和分辨率，请在组内比较。
+
+![配对消融的误差降幅](experiments/examples/paired/figures/ablations.png)
+
+## 早期实验
+
 **[三类模型实验简报](experiments/examples/complex/README.md)** · [分组指标与耗时](experiments/examples/complex/summary.csv) · [逐样本数据](experiments/examples/complex/samples.csv) · [对照图集](experiments/examples/complex/figures/)
 
 本分支新增 [自行车、飞机和建筑物的 12 / 48 / 96 / 192 点对照](experiments/README.md)。安装下方依赖后运行 `python run_experiments.py complex`，在输出目录打开 `index.html` 查看 72 次重建、交互模型和误差图。前期自行车试验和家具三阶段实验分别使用 `bike` 和 `stages`。每次运行都会在 `outputs/` 下新建独立目录。

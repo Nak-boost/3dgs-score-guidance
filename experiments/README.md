@@ -1,4 +1,11 @@
-# 三类复杂模型的高斯点数对照与早期实验
+# 高斯重建实验与复现
+
+| 目标 | 从仓库根目录运行 | 已保存的结果 |
+|---|---|---|
+| 分离生成先验和 GN 求解器的贡献 | `python run_experiments.py paired` | [消融、独立复验与数据字典](examples/paired/) |
+| 补充训练轮数和观测噪声，生成完整的传统与创新方法图集 | `python run_experiments.py contrast` | [图集目录与配对数据](examples/contrast/) |
+
+`contrast` 已包含 `paired`，完整复现只需运行前者。下文的早期实验采用不同的测试集和分辨率，请在同一实验内比较方法。
 
 各项实验都在 CPU 上运行，数据由代码生成。无需额外数据集或预训练权重。使用 Python 3.13.5、PyTorch 2.7.1、NumPy 2.2.6 和 Pillow 12.1.1 在 Windows 11 x64 上验证。
 
