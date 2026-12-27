@@ -22,7 +22,7 @@ def network():
     )
 
 
-def train(x, seed):
+def train(x, seed, *, losses=None):
     torch.manual_seed(seed)
     model = network()
     opt = torch.optim.AdamW(model.parameters(), lr=0.002)
@@ -35,6 +35,8 @@ def train(x, seed):
         opt.zero_grad()
         loss.backward()
         opt.step()
+        if losses is not None:
+            losses.append(loss.item())
     print("seed", seed, "last eps loss", round(loss.item(), 5))
     return model.eval()
 

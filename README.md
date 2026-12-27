@@ -1,8 +1,8 @@
 # 稀疏视角三维高斯重建中的生成先验
 
-本分支新增 [三阶段实验与自行车点数对照](experiments/README.md)。安装下方依赖后，可用 `python run_experiments.py bike` 或 `python run_experiments.py stages` 复现。每次运行都会在 `outputs/` 下新建独立目录，原始入口仍可使用。
+本分支新增 [自行车、飞机和建筑物的 12 / 48 / 96 / 192 点对照](experiments/README.md)。安装下方依赖后运行 `python run_experiments.py complex`，在输出目录打开 `index.html` 查看 72 次重建、交互模型和误差图。前期自行车试验和家具三阶段实验分别使用 `bike` 和 `stages`。每次运行都会在 `outputs/` 下新建独立目录。
 
-![同一辆自行车的 12、48 和 96 个高斯重建对照](experiments/examples/comparison.png)
+![自行车、飞机和建筑物的四档点数重建对照](experiments/examples/complex/figures/overview.png)
 
 **Observability-Aware Generative Priors for Sparse-View 3D Gaussian Reconstruction**
 

@@ -1,4 +1,4 @@
-"""Independent run directories for the staged study and bicycle pilot."""
+"""Independent run directories for the staged study and Gaussian budget comparisons."""
 
 import argparse
 import os
@@ -14,7 +14,14 @@ SCRIPTS = ROOT / "experiments"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("study", choices=["bike", "stages"])
+    parser.add_argument("study", choices=["complex", "bike", "stages"])
+    parser.add_argument(
+        "--workers",
+        type=int,
+        choices=(1, 2, 3),
+        default=3,
+        help="Concurrent category jobs for the complex comparison",
+    )
     args = parser.parse_args()
     out = (
         ROOT
@@ -28,7 +35,10 @@ def main():
     def invoke(*cmd):
         subprocess.run([sys.executable, "-u", *cmd], cwd=out, env=env, check=True)
 
-    if args.study == "bike":
+    if args.study == "complex":
+        invoke(SCRIPTS / "complex_run.py", "--workers", str(args.workers))
+        invoke(SCRIPTS / "complex_report.py")
+    elif args.study == "bike":
         shutil.copy2(SCRIPTS / "viewer.html", out)
         for name in ["bike.py", "show.py"]:
             invoke(SCRIPTS / name)

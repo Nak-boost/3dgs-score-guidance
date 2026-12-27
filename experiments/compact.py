@@ -23,19 +23,18 @@ def compact(scene, x, views, images):
     dC = U @ ((U.mT @ BASIS @ U) * F.unsqueeze(2)) @ U.mT
     H = x.new_zeros(b, D, D)
     grad = x.new_zeros(b, D, 1)
-    idx = torch.arange(N)
     pixels = len(scene.grid)
     grid = scene.grid.mT.contiguous()
     for k, v in enumerate(views):
         P = camera(*v)
         mu = g[:, :, :3] @ P.T
         A = torch.linalg.inv(P @ C @ P.T)
-        T = x.new_zeros(b, N, 5, N, 9)
-        T[:, idx, :2, idx, :3] = P * UNIT[:3]
+        # Keep the block diagonal map sparse, especially for 192 splats.
+        T = x.new_zeros(b, N, 5, 9)
+        T[:, :, :2, :3] = P * UNIT[:3]
         cov = (P @ dC @ P.T).flatten(-2)[..., [0, 1, 3]].mT * UNIT[3:]
-        T[:, idx, 2:, idx, 3:] = cov.transpose(0, 1)
-        T = T.view(b, 5 * N, D)
-        # A small object block keeps the 60-column pixel matrix in cache.
+        T[:, :, 2:, 3:] = cov
+        # Work on a small block of objects at a time.
         for lo in range(0, b, max(1, 8192 // pixels)):
             sl = slice(lo, lo + max(1, 8192 // pixels))
             xy = grid - mu[sl, :, :, None]
@@ -51,8 +50,12 @@ def compact(scene, x, views, images):
                 1, 2
             )
             diff = 1 - trans - images[sl, k * pixels : (k + 1) * pixels]
-            H[sl] += T[sl].mT @ (J @ J.mT) @ T[sl]
-            grad[sl] += T[sl].mT @ (J @ diff.unsqueeze(-1))
+            right = (J @ J.mT).reshape(-1, 5 * N, N, 5).transpose(1, 2) @ T[sl]
+            left = T[sl].mT @ right.transpose(1, 2).reshape(-1, N, 5, D)
+            H[sl] += left.reshape(-1, D, D)
+            grad[sl] += (
+                T[sl].mT @ (J @ diff.unsqueeze(-1)).reshape(-1, N, 5, 1)
+            ).reshape(-1, D, 1)
     return H, grad.squeeze(-1)
 
 

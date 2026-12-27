@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三类物体的高斯点数对照实验</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f6;color:#142e40;font:16px/1.65 "Microsoft YaHei",sans-serif;margin:0}
+main,header>div{max-width:1650px;margin:auto;padding:28px 4vw}header{background:#102536;color:white}
+small{letter-spacing:.1em;color:#8de2d3;font-weight:700}h1{font-size:clamp(24px,3vw,42px);margin:5px 0 0}
+header p{color:#c4d9de;margin:4px 0 8px}nav,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button,select{background:white;color:#163248;border:1px solid #cbdadd;border-radius:7px;font:inherit;padding:6px 13px;cursor:pointer}
+button:hover,button.on{color:white;background:#006f63;border-color:#006f63}
+nav{margin:0 0 16px}section{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+article{border-radius:11px;overflow:hidden;background:white}h2{font-size:18px;padding:10px 14px;background:#142f42;color:white;margin:0}
+canvas{width:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+article div{padding:12px 14px;color:#466378;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+b,a{color:#006f63}b{font:700 21px/1.4 Consolas,monospace}a{font-weight:bold;text-underline-offset:5px}footer{gap:24px;margin:20px 0 12px}
+input{vertical-align:middle;accent-color:#00766a}label{white-space:nowrap}output{font-variant-numeric:tabular-nums}aside{margin:26px 0;background:white;border-radius:12px;padding:16px 24px}
+h3{font-size:23px;margin:6px 0 10px}.scroll{overflow-x:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:12px;text-align:right;border-bottom:1px solid #e0e8eb}td:first-child,th:first-child{text-align:left}th{color:#567082}td.low{background:#e2f6f0;font-weight:700;color:#006c60}
+p{color:#456370;margin:12px 0}summary{cursor:pointer;font-weight:bold;color:#006f63}
+img{max-width:100%}.links{display:flex;gap:22px;flex-wrap:wrap;margin:18px 0}details{margin:20px 0}
+@media(max-width:1000px){section{grid-template-columns:repeat(3,1fr)}footer{gap:12px}article div{font-size:12px}h2{font-size:15px}b{font-size:18px}}
+@media(max-width:580px){section{grid-template-columns:1fr 1fr}aside{padding:12px}button,select{font-size:14px}}
+</style>
+<header><div><small>3DGS　 /　 双视角重建　 /　 12 组配置</small>
+<h1>从 12 到 192 个高斯，能保留多少细节？</h1>
+<p>拖动任一视图，同步旋转目标与四档重建模型。切换物体、样本和训练种子可查看全部 72 次重建。</p></div></header>
+<main>
+<nav id="categories">
+<button data-c="bicycle">自行车</button><button data-c="airplane">飞机</button><button data-c="building">建筑物</button>
+<select id="sample" aria-label="测试样本"><option value="0">样本 01</option><option value="1">样本 02</option><option value="2">样本 03</option></select>
+<select id="seed" aria-label="模型种子"><option value="0">种子 0</option><option value="1">种子 1</option></select>
+<label><input id="dots" type="checkbox"> 标出高斯中心</label></nav>
+<section></section>
+<footer><label>方位 <input id="az" type="range" min="-180" max="180" value="0"><output id="av"></output></label>
+<label>俯仰 <input id="el" type="range" min="-85" max="85" value="0"><output id="ev"></output></label></footer>
+<nav><button id="reset">展示角度</button><button data-a="26,13">输入 1</button><button data-a="-8,12">输入 2</button>
+<button data-a="-58,20">留出 1</button><button data-a="84,7">留出 2</button><button data-a="135,28">留出 3</button><button data-a="-105,-8">留出 4</button>
+<a id="sheet">查看本样本误差图</a></nav>
+<p>画面用三维高斯参数实时绘制。卡片下方是该类别的总体均值，切换角度、种子和样本时保持不变。</p>
+<aside><h3>新视角的重建误差</h3>
+<div class="scroll"><table><thead><tr><th>类别</th><th>12 点</th><th>48 点</th><th>96 点</th><th>192 点</th><th>12 → 192 降幅</th></tr></thead><tbody></tbody></table></div>
+<p>留出视角 MSE × 1000，越小越好。绿色标明该行最小值。每个数字汇总 3 个测试物体、2 次独立训练和 4 个未参与重建的视角。</p>
+<div class="links"><a href="figures/overview.png">总览图</a><a href="summary.csv">分组指标与计时</a><a href="samples.csv">逐样本与分视角数据</a><a href="config.json">实验配置</a></div>
+<details><summary>如何比较这些结果</summary><p>每类分别生成 512 个训练物体，四个高斯数量均使用相同两张 80 × 80 观测图、4 步预热和 24 步联合更新。评测使用 192 × 192 图像。展示角度未计入指标。</p><p>目标为 192 点合成模型，最高预算与目标的部件布局一致。不同预算使用不同精细度的几何模板并分别训练，因此这些数字衡量本次整套配置的差异。每类只有三个测试物体，不能据此推断真实照片的效果。</p></details>
+</aside>
+<details><summary>展开当前样本的输入、四个留出视角和逐像素误差</summary><img id="detail" alt="输入图、目标图、重建图和绝对误差"></details>
+</main>
+<script>
+const data=DATA_HERE;
+const $=id=>document.getElementById(id),size=420,az=$('az'),el=$('el'),sample=$('sample'),dots=$('dots'),seed=$('seed');
+const groups=document.querySelectorAll('[data-c]'), angles=document.querySelectorAll('[data-a]');
+let cat='bicycle';
+const panels=['目标 · 192 点','重建 · 12 点','重建 · 48 点','重建 · 96 点','重建 · 192 点'].map((title,i)=>{
+ const box=document.createElement('article');
+ box.innerHTML='<h2>'+title+'</h2><canvas width="420" height="420"></canvas><div>'+(i?'平均误差 <b></b>':'合成参考模型')+'</div>';
+ document.querySelector('section').appendChild(box);return box.querySelector('canvas');
+});
+for(const b of groups){
+ const arr=data[b.dataset.c].scores, best=Math.min(...arr);
+ const r=document.querySelector('tbody').insertRow();r.insertCell().textContent=b.textContent;
+ for(const v of arr){const cell=r.insertCell();cell.textContent=v.toFixed(4);if(v===best)cell.className='low'}
+ r.insertCell().textContent=(100*(1-arr[3]/arr[0])).toFixed(1)+'%';
+ b.onclick=()=>{cat=b.dataset.c;reset()};
+}
+function draw(cv,model,P,Q){
+ let ctx=cv.getContext('2d'),w=size,r=w/2,im=ctx.createImageData(w,w),field=new Float32Array(w*w),centers=[];
+ function quad(g,u,v){let s=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)s+=u[i]*g[3+3*i+j]*v[j];return s*r*r}
+ for(let g of model){
+  const dot=u=>u[0]*g[0]+u[1]*g[1]+u[2]*g[2];
+  let x0=(1+dot(P))*r,y0=(1-dot(Q))*r,A=quad(g,P,P),B=-quad(g,P,Q),C=quad(g,Q,Q),det=A*C-B*B;
+  centers.push([x0,y0]);
+  let rx=4.5*Math.sqrt(A),ry=4.5*Math.sqrt(C);
+  for(let y=Math.max(0,Math.floor(y0-ry));y<Math.min(w,y0+ry);y++){
+   let dy=y+.5-y0;
+   for(let x=Math.max(0,Math.floor(x0-rx));x<Math.min(w,x0+rx);x++){
+    let dx=x+.5-x0,d=(C*dx*dx-2*B*dx*dy+A*dy*dy)/det;
+    if(d<20.25){let i=y*w+x;field[i]+=(1-field[i])*.94*Math.exp(-d/2)}
+   }
+  }
+ }
+ for(let i=0;i<w*w;i++){let v=field[i],j=i*4;im.data[j]=12+230*v;im.data[j+1]=23+229*v;im.data[j+2]=30+224*v;im.data[j+3]=255}
+ ctx.putImageData(im,0,0);
+ if(dots.checked){ctx.fillStyle='#ffb24e';ctx.strokeStyle='#633910';for(let [x,y] of centers){ctx.beginPath();ctx.arc(x,y,3,0,2*Math.PI);ctx.fill();ctx.stroke()}}
+}
+
+function redraw(){
+ const a=az.value*Math.PI/180,e=el.value*Math.PI/180;
+ const P=[Math.cos(a),0,-Math.sin(a)],Q=[-Math.sin(e)*Math.sin(a),Math.cos(e),-Math.sin(e)*Math.cos(a)];
+ const item=data[cat],obj=+sample.value,s=+seed.value;
+ panels.forEach((p,i)=>draw(p,i?item.seeds[s][i-1][obj]:item.gt[obj],P,Q));
+ document.querySelectorAll('article b').forEach((b,i)=>b.textContent=item.scores[i].toFixed(3));
+ $('av').textContent=az.value+'°';$('ev').textContent=el.value+'°';
+ groups.forEach(b=>b.classList.toggle('on',b.dataset.c===cat));
+ angles.forEach(b=>b.classList.toggle('on',b.dataset.a===az.value+','+el.value));
+ const dir='figures/'+cat+'/sample_'+(obj+1)+'_seed'+s+'.png';
+ if($('sheet').getAttribute('href')!==dir){$('sheet').href=dir;$('detail').src=dir}
+}
+let pending=false;function refresh(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;redraw()})}}
+for(let e of [az,el,sample,seed,dots])e.oninput=refresh;
+for(let b of angles)b.onclick=()=>{[az.value,el.value]=b.dataset.a.split(',');refresh()};
+for(let cv of panels){
+ let start;
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,+az.value,+el.value]};
+ cv.onlostpointercapture=()=>start=null;
+ cv.onpointermove=e=>{if(start){az.value=((start[2]+(e.clientX-start[0])*.65+540)%360)-180;el.value=start[3]+(e.clientY-start[1])*.5;refresh()}};
+}
+function reset(){[az.value,el.value]=data[cat].angle;redraw()}
+$('reset').onclick=reset;
+reset();
+</script></html>

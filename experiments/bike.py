@@ -53,7 +53,7 @@ def bikes(n, batch, seed):
         )
         parts.append(torch.cat([(p + q) / 2, torch.einsum("bij,kij->bk", L, BASIS)], 1))
 
-    segments, spokes = {12: (4, 0), 48: (12, 4), 96: (24, 12)}[n]
+    segments, spokes = {12: (4, 0), 48: (12, 4), 96: (24, 12), 192: (48, 24)}[n]
     for sign in (-1, 1):
         for k in range(segments):
             t = 2 * math.pi * k / segments
@@ -64,7 +64,7 @@ def bikes(n, batch, seed):
             bar(
                 (sign * a + radius * c - dx, y + radius * f - dz, 0),
                 (sign * a + radius * c + dx, y + radius * f + dz, 0),
-                {12: 0.046, 48: 0.020, 96: 0.017}[n],
+                {12: 0.046, 48: 0.020, 96: 0.017, 192: 0.016}[n],
                 0.50,
             )
         for k in range(spokes):
@@ -72,7 +72,7 @@ def bikes(n, batch, seed):
             bar(
                 (sign * a, y, (-1) ** k * 0.033),
                 (sign * a + r * t.cos(), y + r * t.sin(), 0),
-                0.0068,
+                0.005 if n == 192 else 0.0068,
                 0.40,
             )
     back = (-a, y, 0)
@@ -100,7 +100,7 @@ def bikes(n, batch, seed):
             )
             bar((side * a, y, -0.063), (side * a, y, 0.063), 0.022)
         bar((-0.055, y - 0.028, -0.077), (-0.055, y - 0.028, 0.077), 0.048)
-    if n == 96:
+    if n >= 96:
         for side in [-1, 1]:
             bar((side * a, y, side * 0.045), seat if side == -1 else head, 0.010)
             bar(
@@ -118,6 +118,20 @@ def bikes(n, batch, seed):
                 (-0.055, y - 0.028 + 0.055 * side, 0.054),
                 0.006,
             )
+    if n == 192:
+        # The chainring and two hub flanges add 24 curved detail segments.
+        for cx, cy, cz, rad, num in [
+            (-0.055, y - 0.028, 0.054, 0.071, 12),
+            (-a, y, 0.045, 0.036, 6),
+            (a, y, -0.045, 0.036, 6),
+        ]:
+            for k in range(num):
+
+                def point(j):
+                    t = math.tau * j / num
+                    return (cx + rad * math.cos(t), cy + rad * math.sin(t), cz)
+
+                bar(point(k), point(k + 1), 0.008)
     assert len(parts) == n
     return torch.stack(parts, 1)
 

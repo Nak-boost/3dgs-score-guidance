@@ -1,0 +1,60 @@
+{
+  "categories": [
+    "bicycle",
+    "airplane",
+    "building"
+  ],
+  "budgets": [
+    12,
+    48,
+    96,
+    192
+  ],
+  "network_seeds": [
+    0,
+    1
+  ],
+  "target": 192,
+  "train_count": 512,
+  "test_count": 3,
+  "train_seed": 4388,
+  "test_seed": 67100,
+  "input_cameras": [
+    [
+      26,
+      13
+    ],
+    [
+      -8,
+      12
+    ]
+  ],
+  "held_cameras": [
+    [
+      -58,
+      20
+    ],
+    [
+      84,
+      7
+    ],
+    [
+      135,
+      28
+    ],
+    [
+      -105,
+      -8
+    ]
+  ],
+  "input_size": 80,
+  "eval_size": 192,
+  "warmup_steps": 4,
+  "updates": 24,
+  "lam": 10.0,
+  "strength": 0.18,
+  "train_steps": 1600,
+  "width": 192,
+  "pixel_scale": 0.16000000000000003,
+  "torch": "2.7.1+cpu"
+}
