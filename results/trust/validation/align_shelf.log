@@ -1,0 +1,34 @@
+seed 0 last eps loss 0.26371
+seed 1 last eps loss 0.27959
+-- held out shelf: familiar
+  none                            5.2130    0.2702  cd 0.02280 0.00263
+  plain                           0.1247    0.0037  cd 0.00419 0.00095
+  plain trust^4                   0.1247    0.0037  cd 0.00419 0.00095
+  plain trust^8                   0.1247    0.0037  cd 0.00419 0.00095
+  align                           0.1247    0.0037  cd 0.00419 0.00095
+  align trust^4                   0.1247    0.0037  cd 0.00419 0.00095
+  align trust^8                   0.1247    0.0037  cd 0.00419 0.00095
+-- held out shelf: familiar shuffled
+  none                            5.2130    0.2702  cd 0.02280 0.00263
+  plain                          56.5802    8.8563  cd 0.19118 0.04750
+  plain trust^4                   5.2221    0.2706  cd 0.02293 0.00269
+  plain trust^8                   5.2131    0.2702  cd 0.02280 0.00262
+  align                           0.1247    0.0037  cd 0.00419 0.00095
+  align trust^4                   0.1247    0.0037  cd 0.00419 0.00095
+  align trust^8                   0.1247    0.0037  cd 0.00419 0.00095
+-- held out shelf: strange good start
+  none                            6.7489    0.2759  cd 0.01893 0.00016
+  plain                          46.2655    7.8048  cd 0.11416 0.00582
+  plain trust^4                   6.8156    0.2811  cd 0.01908 0.00017
+  plain trust^8                   6.7489    0.2759  cd 0.01893 0.00016
+  align                          47.2801    4.6854  cd 0.11648 0.00626
+  align trust^4                   7.0183    0.2933  cd 0.02003 0.00018
+  align trust^8                   6.7519    0.2762  cd 0.01894 0.00016
+-- held out shelf: strange poor start
+  none                           63.7196   67.4064  cd 0.22910 0.18655
+  plain                          68.4215   67.7008  cd 0.23402 0.17743
+  plain trust^4                  63.4835   67.5000  cd 0.22746 0.18684
+  plain trust^8                  63.6507   67.1578  cd 0.22854 0.18620
+  align                          66.1405   67.6773  cd 0.22655 0.18054
+  align trust^4                  63.4359   67.4503  cd 0.22795 0.18632
+  align trust^8                  63.6781   67.0331  cd 0.22883 0.18631

@@ -1,0 +1,132 @@
+seed 0 last eps loss 0.28889
+seed 1 last eps loss 0.30916
+== per-Gaussian weight, larger strengths
+  gaussian s=1.5                  4.5204    0.2371  cd 0.01697 0.00132
+  gaussian s=2.0                  4.3608    0.2255  cd 0.01655 0.00127
+  gaussian s=3.0                  4.0719    0.2069  cd 0.01592 0.00121
+  gaussian s=5.0                  3.5859    0.1798  cd 0.01500 0.00119
+  gaussian s=10.0                 2.8414    0.1931  cd 0.01572 0.00253
+== slot shuffle, fixed
+ordered
+  none                            5.1392    0.3058  cd 0.02036 0.00232
+  net                             0.4461    0.0069  cd 0.00706 0.00103
+  GMM                             0.1070    0.0002  cd 0.00280 0.00012
+shuffled
+  none                            5.1392    0.3058  cd 0.02036 0.00232
+  net                            60.2218    9.5856  cd 0.18950 0.03359
+  GMM                            67.6755   11.5701  cd 0.19340 0.04011
+== leave one class out
+seed 0 last eps loss 0.26032
+seed 1 last eps loss 0.28522
+-- held out chair: familiar
+  none                            5.7802    0.3172  cd 0.02113 0.00324
+  net                             0.4535    0.0029  cd 0.00650 0.00079
+  net trust^1                     0.4535    0.0029  cd 0.00650 0.00079
+  net trust^2                     0.4535    0.0029  cd 0.00650 0.00079
+  net trust^4                     0.4535    0.0029  cd 0.00650 0.00079
+  GMM                             0.1217    0.0002  cd 0.00273 0.00013
+  GMM trust^1                     0.1217    0.0002  cd 0.00273 0.00013
+  GMM trust^2                     0.1217    0.0002  cd 0.00273 0.00013
+  GMM trust^4                     0.1217    0.0002  cd 0.00273 0.00013
+   surprise net: first 0.34 last 0.20  limits 1.18 0.63
+   surprise GMM: first 0.31 last 0.09  limits 1.11 1.11
+-- held out chair: strange, poor start
+  none                           35.2694   14.5233  cd 0.18610 0.13618
+  net                            37.9992   12.2479  cd 0.18511 0.13636
+  net trust^1                    33.3938   13.1720  cd 0.17996 0.13513
+  net trust^2                    32.7365   13.7808  cd 0.18173 0.13633
+  net trust^4                    34.5896   14.0236  cd 0.18491 0.13589
+  GMM                            29.2253   11.5056  cd 0.17773 0.13741
+  GMM trust^1                    28.4794   12.4085  cd 0.17814 0.13201
+  GMM trust^2                    32.0542   13.5949  cd 0.18197 0.13525
+  GMM trust^4                    34.7362   14.1204  cd 0.18531 0.13581
+   surprise net: first 2.95 last 4.39  limits 1.18 0.63
+   surprise GMM: first 3.24 last 17.58  limits 1.11 1.11
+-- held out chair: strange, good start
+  none                            3.8681    0.2483  cd 0.01918 0.00048
+  net                            46.3173    4.4286  cd 0.14410 0.01341
+  net trust^1                    35.0619    1.9618  cd 0.11600 0.01394
+  net trust^2                    14.5294    0.3478  cd 0.05895 0.00666
+  net trust^4                     4.1479    0.2263  cd 0.02074 0.00102
+  GMM                            29.7715    4.5031  cd 0.10834 0.01473
+  GMM trust^1                    28.6170    2.6585  cd 0.09467 0.00308
+  GMM trust^2                     6.8922    0.2407  cd 0.03386 0.00093
+  GMM trust^4                     3.8917    0.2407  cd 0.01929 0.00049
+   surprise net: first 3.14 last 4.44  limits 1.18 0.63
+   surprise GMM: first 3.96 last 17.22  limits 1.11 1.11
+seed 0 last eps loss 0.27852
+seed 1 last eps loss 0.29493
+-- held out table: familiar
+  none                            5.2298    0.2741  cd 0.01885 0.00032
+  net                             0.4689    0.0025  cd 0.00639 0.00062
+  net trust^1                     0.4689    0.0025  cd 0.00639 0.00062
+  net trust^2                     0.4689    0.0025  cd 0.00639 0.00062
+  net trust^4                     0.4689    0.0025  cd 0.00639 0.00062
+  GMM                             0.1438    0.0002  cd 0.00338 0.00006
+  GMM trust^1                     0.1438    0.0002  cd 0.00338 0.00006
+  GMM trust^2                     0.1438    0.0002  cd 0.00338 0.00006
+  GMM trust^4                     0.1438    0.0002  cd 0.00338 0.00006
+   surprise net: first 0.32 last 0.21  limits 1.19 0.63
+   surprise GMM: first 0.29 last 0.10  limits 1.11 1.11
+-- held out table: strange, poor start
+  none                           27.7121   11.3599  cd 0.14506 0.09446
+  net                            31.6962   12.4509  cd 0.14931 0.09166
+  net trust^1                    30.0330   12.0061  cd 0.14790 0.09334
+  net trust^2                    27.6085   11.5508  cd 0.14517 0.09353
+  net trust^4                    27.5906   11.2700  cd 0.14497 0.09370
+  GMM                            28.0440   12.2474  cd 0.13777 0.08640
+  GMM trust^1                    26.1373   12.0414  cd 0.14207 0.09276
+  GMM trust^2                    27.0593   12.5139  cd 0.14257 0.09378
+  GMM trust^4                    27.7007   11.4433  cd 0.14556 0.09421
+   surprise net: first 2.86 last 4.23  limits 1.19 0.63
+   surprise GMM: first 3.31 last 15.21  limits 1.11 1.11
+-- held out table: strange, good start
+  none                            4.8976    0.3236  cd 0.02248 0.00544
+  net                            10.0510    1.5243  cd 0.08145 0.02509
+  net trust^1                     8.5886    0.9416  cd 0.07940 0.02164
+  net trust^2                     7.2613    0.5629  cd 0.06205 0.01942
+  net trust^4                     4.9063    0.3259  cd 0.02527 0.00683
+  GMM                             9.5281    2.5839  cd 0.08007 0.03433
+  GMM trust^1                    10.1512    0.8677  cd 0.07775 0.01941
+  GMM trust^2                     5.5047    0.3489  cd 0.04501 0.00732
+  GMM trust^4                     4.8074    0.3217  cd 0.02233 0.00545
+   surprise net: first 2.43 last 2.71  limits 1.19 0.63
+   surprise GMM: first 3.10 last 5.74  limits 1.11 1.11
+seed 0 last eps loss 0.26371
+seed 1 last eps loss 0.27959
+-- held out shelf: familiar
+  none                            4.4076    0.3261  cd 0.02110 0.00340
+  net                             0.1457    0.0031  cd 0.00471 0.00090
+  net trust^1                     0.1457    0.0031  cd 0.00471 0.00090
+  net trust^2                     0.1457    0.0031  cd 0.00471 0.00090
+  net trust^4                     0.1457    0.0031  cd 0.00471 0.00090
+  GMM                             0.0556    0.0003  cd 0.00229 0.00017
+  GMM trust^1                     0.0556    0.0003  cd 0.00229 0.00017
+  GMM trust^2                     0.0556    0.0003  cd 0.00229 0.00017
+  GMM trust^4                     0.0556    0.0003  cd 0.00229 0.00017
+   surprise net: first 0.38 last 0.19  limits 1.18 0.63
+   surprise GMM: first 0.35 last 0.11  limits 1.11 1.11
+-- held out shelf: strange, poor start
+  none                           63.7196   67.4064  cd 0.22910 0.18655
+  net                            68.4215   67.7008  cd 0.23402 0.17743
+  net trust^1                    64.7622   68.5231  cd 0.23148 0.18537
+  net trust^2                    63.3365   69.1703  cd 0.22693 0.18753
+  net trust^4                    63.4835   67.5000  cd 0.22746 0.18684
+  GMM                            56.9981   58.3042  cd 0.21224 0.16777
+  GMM trust^1                    59.8446   68.1097  cd 0.22370 0.18479
+  GMM trust^2                    62.6932   69.1184  cd 0.22410 0.18974
+  GMM trust^4                    63.8101   67.6540  cd 0.22890 0.18843
+   surprise net: first 3.48 last 5.52  limits 1.18 0.63
+   surprise GMM: first 4.64 last 26.63  limits 1.11 1.11
+-- held out shelf: strange, good start
+  none                            6.7489    0.2759  cd 0.01893 0.00016
+  net                            46.2655    7.8048  cd 0.11416 0.00582
+  net trust^1                    33.1889    1.7778  cd 0.08219 0.00267
+  net trust^2                    13.8496    0.4538  cd 0.03683 0.00098
+  net trust^4                     6.8156    0.2811  cd 0.01908 0.00017
+  GMM                            46.0425    4.2641  cd 0.12598 0.01375
+  GMM trust^1                    32.5394    1.0608  cd 0.08776 0.00247
+  GMM trust^2                     8.7248    0.3125  cd 0.02646 0.00039
+  GMM trust^4                     6.7533    0.2764  cd 0.01892 0.00017
+   surprise net: first 3.57 last 4.57  limits 1.18 0.63
+   surprise GMM: first 4.97 last 23.89  limits 1.11 1.11
