@@ -42,7 +42,9 @@
 
 以上规则写定后没有改动。两批共 22 种情况、每种 100 把椅子，全部算完，没有发散。
 
-![单张照片下各种椅子的修复率和帮倒忙率](../results/robustness/rates_1v.png)
+图中的“变差率”就是本文的“帮倒忙率”。
+
+<p align="center"><img src="../results/robustness/rates_1v.png" width="620" alt="单张照片下各种椅子的修复率和帮倒忙率"></p>
 
 ### 结论
 

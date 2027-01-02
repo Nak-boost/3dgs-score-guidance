@@ -7,11 +7,7 @@ import sys
 from pathlib import Path
 from statistics import mean
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
+from . import charts
 from .robustness import CONDITIONS as FIRST
 from .robustness import CROOKED, DEST, HARM, METHODS, REPAIR
 from .robustness_extra import CONDITIONS as SECOND
@@ -35,6 +31,12 @@ LABELS = {
     "three_leg": "三条腿",
     "stool": "没有靠背",
 }
+GROUPS = (
+    ("训练过", ["familiar"]),
+    ("比例变化", ["untied", "corners", "size_1.5", "size_2", "size_3", "short_leg"]),
+    ("歪斜", ["crooked_0.10", "crooked_0.20", "crooked_0.35", "skewed_back"]),
+    ("换了拼法", ["seat_turned", "slats", "armrest", "double_back", "three_leg", "stool"]),
+)
 
 
 def wilson(k, n, z=1.96):
@@ -109,44 +111,13 @@ def summarize(source):
 
 
 def draw(table, path, views=1):
-    get = {(r["condition"], r["method"]): r for r in table if r["views"] == views}
-    names = list(LABELS)
-    plt.rcParams["font.sans-serif"] = [
-        "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", "Noto Sans CJK SC",
-    ]
-    fig, axes = plt.subplots(1, 2, figsize=(12, 8.4), sharey=True, facecolor="white")
-    series = [("net", "小网络", "#f47230", "o", 0.17),
-              ("net_trust", "小网络 + 可信度开关", "#257de0", "D", -0.17)]
-    for ax, metric, title in zip(
-        axes, ("repair", "harm"),
-        ("修复率：误差至少减半（越靠右越好）", "帮倒忙率：误差增加超过 10%（越靠左越好）"),
-    ):
-        for method, label, color, marker, dy in series:
-            for i, name in enumerate(names):
-                r, y = get[name, method], len(names) - 1 - i + dy
-                ax.plot(
-                    [100 * r[metric + "_low"], 100 * r[metric + "_high"]], [y, y],
-                    color=color, lw=2, alpha=0.35, solid_capstyle="round",
-                )
-                ax.plot(
-                    100 * r[metric], y, marker, ms=8, color=color, mec="white",
-                    label=label if i == 0 else None,
-                )
-        ax.set_xlim(-3, 103)
-        ax.set_yticks(range(len(names)), [LABELS[n] for n in names][::-1], fontsize=11)
-        ax.set_xticks(range(0, 101, 25), [f"{t}%" for t in range(0, 101, 25)])
-        ax.set_title(title, loc="left", fontsize=12, color="#191919")
-        ax.grid(color="#ececec", lw=0.8)
-        ax.set_axisbelow(True)
-        ax.tick_params(length=0, colors="#191919")
-        for side in ax.spines.values():
-            side.set_visible(False)
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper left", ncol=2, frameon=False, fontsize=11)
-    fig.tight_layout(rect=(0, 0.02, 1, 0.95))
-    fig.text(0.01, 0.008, f"{views} 张输入照片，默认起点，每种 100 把椅子。横线为 95% 区间。",
-             color="#666666", fontsize=9)
-    fig.savefig(path, dpi=150)
+    get = {(r["condition"], r["views"], r["method"]): r for r in table}
+    charts.setup()
+    fig, ax = charts.plt.subplots(figsize=(5.2, 5.0))
+    fig.subplots_adjust(0, 0, 1, 1)
+    groups = [(title, [(n, LABELS[n]) for n in names]) for title, names in GROUPS]
+    charts.rate_table(ax, get, groups, "zh", (views,))
+    charts.save(fig, path, 220)
 
 
 def main(source=DEST):

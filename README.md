@@ -87,7 +87,9 @@
 
 **结论**：梯子起点较好时，先验会严重帮倒忙，单双视角都是如此，开关都能挡住。代价见梯子起点较差、单视角一行：先验原本有用，却被误关。熟悉家具采用在验证集上选出的强度 0.35；原强度 0.18 的单、双视角误差为 0.90 和 0.013。“先验 + 开关”一列同时包含编号对齐。
 
-![三种做法在六种情况下的误差](results/trust/comparison.png)
+![两种用法在六种情况下的误差，相对不用先验的倍数](results/trust/comparison.png)
+
+图中 1× 表示与不用先验一样，越靠左越好。“编号打乱”是指物体不变，只打乱椭球的编号。
 
 [完整报告](docs/trust.md) · [汇总数据](results/trust/summary.csv)
 
@@ -107,7 +109,7 @@
 
 单视角下每种椅子的结果如下，双视角见[另一张图](results/robustness/rates_2v.png)。
 
-![单视角下各种椅子的修复率和变差率](results/robustness/rates_1v.png)
+<p align="center"><img src="results/robustness/rates_1v.png" width="620" alt="单视角下各种椅子的修复率和变差率"></p>
 
 [完整报告](docs/robustness.md) · [汇总数据](results/robustness/summary.csv)
 
@@ -165,11 +167,11 @@
 
 **结论**：椭球增多后，先验仍然有用，单双视角下的误差降幅都变大。不用先验的误差在单视角下逐级升高，在双视角下没有这个规律。本实验没有测试原项目的小网络。
 
-下面两张图均为单视角结果。
+实验四、五的单视角和双视角结果：
 
 ![训练多样性与椭球数量的影响](results/diverse/diverse.png)
 
-48 个椭球时的重建效果。每种椅子取“加先验”误差处于中间的一把：
+48 个椭球时的单视角重建效果。每种椅子取“加先验”误差处于中间的一把：
 
 ![真实、不用先验与使用先验的重建对比](results/diverse/reconstructions48.png)
 
