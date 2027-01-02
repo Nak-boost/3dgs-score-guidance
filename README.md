@@ -201,6 +201,10 @@ python -m score_guidance.diverse_study 4 1            # 实验五：48 个椭球
 
 实验三至五建议使用 NVIDIA 显卡，在 RTX 5060 Ti 上约 75 分钟（48 个椭球的一组与另外两组同时运行）。新结果写入 `outputs/`。
 
+## 课程报告
+
+中英文报告的 LaTeX 源文件和编译方法见 [report](report/README.md)。
+
 ## 快速运行
 
 从仓库根目录运行，建议使用 Python 3.11。数据由代码生成，无需 GPU、外部数据集或预训练权重。

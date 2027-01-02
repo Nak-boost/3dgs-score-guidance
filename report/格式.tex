@@ -1,0 +1,74 @@
+% 中英文报告共用的版式。底层模板为 thesis.sty（浙江大学课程汇报模板 Phil-Fan/Latex_exp）。
+\usepackage{fix-cm}
+\usepackage{thesis}
+\usepackage{amssymb,indentfirst,tabularx,array,xurl,titlesec,enumitem,placeins,needspace,float}
+\usepackage[most]{tcolorbox}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\setmainfont{Times New Roman}
+\setCJKmainfont[BoldFont=STHeitiSC-Medium,ItalicFont=Kaiti SC]{Songti SC}
+\newCJKfontfamily\hei{Heiti SC}
+\definecolor{zju}{RGB}{0,63,136}
+\definecolor{blu}{HTML}{2A78D6}
+\definecolor{ora}{HTML}{EB6834}
+\definecolor{mut}{HTML}{666666}
+\hypersetup{colorlinks=true,linkcolor=zju,citecolor=zju,urlcolor=zju,bookmarksnumbered=true}
+\graphicspath{{figures/}}
+\geometry{left=2.5cm,right=2.5cm,top=2.7cm,bottom=2.4cm}
+\setlength{\headheight}{16pt}
+\onehalfspacing
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\titleformat{\section}{\Large\bfseries\color{zju}}{\thesection}{0.7em}{}[\vspace{2pt}{\color{zju}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\large\bfseries\color{zju}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt plus 4pt}{9pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt}{5pt}
+\newcommand{\sectionbreak}{\Needspace{9\baselineskip}}
+\captionsetup{font=small,labelfont={bf,color=zju},labelsep=quad,skip=6pt}
+\renewcommand{\arraystretch}{1.18}
+\setlist{nosep,leftmargin=2.4em,topsep=3pt}
+\renewcommand{\theenumi}{\arabic{enumi}}
+% 浮动体不留大片空白
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{14pt}\makeatother
+% 动机与结论
+\newtcolorbox{notebox}[2]{enhanced,breakable,colback=#1!5,frame hidden,boxrule=0pt,borderline west={2.5pt}{0pt}{#1},
+  sharp corners,left=9pt,right=8pt,top=5pt,bottom=5pt,before skip=7pt,after skip=8pt,
+  before upper={\setlength{\parindent}{0pt}\textbf{\textcolor{#1}{#2}}\quad}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\bad}[1]{\textcolor{ora}{\textbf{#1}}}
+\newcommand{\dd}{\mathrm{d}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\cfoot{\small\thepage}
+% 封面：#1 标题行 #2 题目 #3 字段
+\newcommand{\cover}[3]{%
+\begin{titlepage}\centering\setstretch{1.1}
+\vspace*{-8mm}
+\includegraphics[width=.60\linewidth]{char.png}\par\vspace{5mm}
+\includegraphics[width=.30\linewidth]{logo.png}\par\vspace{7mm}
+{\fontsize{24}{32}\selectfont\bfseries #1\par}\vspace{9mm}
+{\color{zju}\rule{.82\linewidth}{1pt}}\par\vspace{5mm}
+{\fontsize{18}{27}\selectfont\bfseries\color{zju} #2\par}\vspace{4mm}
+{\color{zju}\rule{.82\linewidth}{1pt}}\par\vspace{9mm}
+{\large #3\par}
+\end{titlepage}}
+% 封面成员：姓名和学号同一行，内容在 封面信息.tex 里填写
+\newif\ifenglish
+\newcommand{\coverbox}[2]{\underline{\makebox[#1]{\strut #2}}}
+\newcommand{\member}[3]{%
+  \ifenglish \makebox[4.2em][r]{Name}\ \coverbox{135pt}{#2}\quad Student ID\ \coverbox{95pt}{#3}%
+  \else \makebox[3.2em][r]{姓\quad 名}\ \coverbox{125pt}{#1}\quad 学\quad 号\ \coverbox{125pt}{#3}\fi\\[7pt]}
+\newlength{\coverwide}
+% 学院、日期：与上面的成员行左右对齐
+\newcommand{\widefield}[2]{%
+  \ifenglish \settowidth{\coverwide}{\underline{\makebox[135pt]{}}\quad Student ID\ \underline{\makebox[95pt]{}}}\makebox[4.2em][r]{#1}%
+  \else \settowidth{\coverwide}{\underline{\makebox[125pt]{}}\quad 学\quad 号\ \underline{\makebox[125pt]{}}}\makebox[3.2em][r]{#1}\fi
+  \ \coverbox{\coverwide}{#2}\\[7pt]}
+\input{封面信息.tex}

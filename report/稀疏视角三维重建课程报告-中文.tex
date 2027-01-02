@@ -1,0 +1,404 @@
+%!TeX program = xelatex
+\PassOptionsToPackage{quiet}{fontspec}
+\documentclass[12pt,a4paper]{article}
+\input{格式.tex}
+\renewcommand{\contentsname}{目\quad 录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\newcommand{\motive}[1]{\begin{notebox}{blu}{动机}#1\end{notebox}}
+\newcommand{\finding}[1]{\FloatBarrier\begin{notebox}{zju}{结论}#1\end{notebox}}
+\newcommand{\fig}[1]{图~\ref{#1}}
+\newcommand{\tab}[1]{表~\ref{#1}}
+\newcommand{\sect}[1]{第~\ref{#1}~节}
+\lhead{\small 稀疏视角三维重建}\rhead{\small 《三维视觉》课程报告}
+\hypersetup{pdftitle={小型生成先验能否帮助稀疏视角三维高斯重建}}
+
+\begin{document}
+\cover{《三维视觉》课程报告}{小型生成先验能否帮助\\稀疏视角三维高斯重建？\\[3pt]\large 从同规则物体到鲁棒性检验}{%
+\members
+\widefield{学\quad 院}{控制科学与工程学院}
+\widefield{日\quad 期}{2027 年 1 月 3 日}}
+
+\pagenumbering{roman}
+\section*{摘\quad 要}
+三维高斯溅射（3DGS）通常需要很多张照片。只有一两张照片时，同一幅图像可以对应许多种三维形状，重建结果会在新视角下出错。我们的第一直觉是：先让一个小型神经网络从大量同类物体中学习“正常的形状”，再用它补全照片看不见的部分。
+
+我们在程序生成的合成家具上检验了这一想法。物体由 12 个高斯椭球表示，小网络约有 7.9 万个参数，按扩散模型的去噪方式训练。对于与训练数据同规则生成的 36 个新物体，加入先验使新视角误差在单视角下降低 84.6\%，在双视角下降低 96.1\%。但测试物体与训练物体只有尺寸不同，这个结果不能说明先验遇到真正不同的物体时仍然可靠。
+
+因此我们做了五组鲁棒性实验，依次检验陌生类别、不同拼法、轻微变形、更多样的训练数据和更多的椭球。结果表明：（1）先验对比例变化和多数轻微变形有效，10 种没练过的变形在单视角下平均误差降低 47\%；（2）部件拼法改变后，先验的修复率只有 2\%，还会使 64\% 的椅子明显变差；（3）根据网络的“惊讶程度”减弱先验，可把 16 种新椅子的总体变差率从 34\% 降到 10\%；（4）增加训练多样性主要改善练过的变形；（5）椭球从 12 个增加到 48 个后，先验仍然有效。总体来看，先验能补全照片缺少的信息，但它补全的是训练数据中常见的样子，多给一张照片可以明显减少它的错误。
+
+\medskip\noindent\textbf{关键词：}三维高斯溅射；稀疏视角重建；扩散模型；生成先验；鲁棒性
+
+\clearpage
+{\setlength{\parskip}{0pt}\setstretch{1.12}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+
+\section{研究背景}
+\subsection{三维高斯重建为什么需要很多照片}
+三维高斯溅射\cite{kerbl2023}用许多半透明的椭球表示一个场景。每个椭球有位置、大小、朝向、颜色和不透明度。重建过程就是反复调整这些参数，使渲染出来的图像与照片一致。它渲染速度快、画质好，是近年来三维重建的常用方法。
+
+传统 3DGS 不需要神经网络，只比较渲染图和照片。这种做法依赖足够多的视角：一个椭球在某张照片里的深度看不清，换一个角度就能看清。如果只有一两张照片，深度信息就会严重不足。\fig{fig:ambiguity} 给出了一个例子：两把椅子在输入视角下的图像完全相同，换到侧面才发现，第二把椅子的两条腿并不在座面下方。只比较输入照片的误差，无法判断哪一把是对的。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.66\linewidth]{ambiguity_zh.png}
+\caption{单张照片的深度歧义。沿相机视线方向移动两条椅腿，输入视角的图像不变（左列），新视角却明显错误（中、右列）。}\label{fig:ambiguity}
+\end{figure}
+
+\subsection{已有的解决思路}
+缺少的信息必须从别处补充，这类额外信息称为\textbf{先验}。FSGS\cite{zhu2024} 和 DNGaussian\cite{li2024} 借助单目深度约束稀疏视角下的高斯；ReconFusion\cite{wu2024} 用扩散模型为新视角提供图像先验；DiffSplat\cite{lin2025} 则直接用扩散模型生成高斯。另一类研究把扩散模型用于一般的逆问题，即在生成过程中同时满足已知观测，如 DPS\cite{chung2023} 和 $\Pi$GDM\cite{song2023}。
+
+这些方法通常使用大型预训练模型，难以看清先验究竟在哪里起作用、什么时候会出错。本项目有意选择一个很小的设定：物体简单、真值已知、网络很小，几分钟就能训练完。这样可以反复做对照实验，把问题问清楚。
+
+\section{第一直觉与研究思路}
+\subsection{第一直觉：让小网络补全看不见的部分}
+人看到椅子的正面照，也能大致猜出后腿在哪里，因为见过很多椅子。我们的第一直觉就来自这里：\textbf{先让小网络看大量椅子，学会正常椅子的各个部件如何搭配；重建时，照片决定看得见的部分，网络补全看不见的部分。}
+
+网络只提出修改建议，不直接输出重建结果。如果建议与照片矛盾，应当以照片为准。因此核心问题是怎样把两者结合起来，\sect{sec:method} 将给出具体做法。
+
+\subsection{从直觉到五个鲁棒性问题}
+我们先用与训练数据\textbf{同规则生成}的新物体检验直觉。结果很好，但也带来一个疑问：训练物体和测试物体都来自同一个程序，只是尺寸不同，网络会不会只是熟悉这套规则？\fig{fig:road} 展示了由此展开的实验思路，每一步都由前一步留下的疑问引出。
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,node distance=4.2mm,
+ q/.style={draw=#1,fill=#1!6,line width=.7pt,rounded corners=2pt,text width=5.6cm,align=left,inner sep=5pt,minimum height=1.02cm},
+ a/.style={text width=7.0cm,align=left,inner sep=3pt},ar/.style={-{Stealth[length=2.4mm]},line width=.8pt,color=mut}]
+\node[q=zju](b){\textbf{第一步}\\同规则的新物体，先验有用吗？};
+\node[q=blu,below=of b](e1){\textbf{实验一}\\遇到陌生家具，能否自动少听先验？};
+\node[q=blu,below=of e1](e2){\textbf{实验二}\\仍是椅子，差别多大时先验失效？};
+\node[q=blu,below=of e2](e3){\textbf{实验三}\\只有轻微变形，先验还有用吗？};
+\node[q=blu,below=of e3](e4){\textbf{实验四}\\练得更杂，能否应对新的变形？};
+\node[q=blu,below=of e4](e5){\textbf{实验五}\\椭球更多时，先验还有用吗？};
+\foreach \x/\y in {b/e1,e1/e2,e2/e3,e3/e4,e4/e5}\draw[ar](\x)--(\y);
+\node[a,right=5mm of b]{很有用。但测试物体与训练物体只差尺寸};
+\node[a,right=5mm of e1]{开关能挡住大部分伤害。失败的界限还不清楚};
+\node[a,right=5mm of e2]{改比例仍可用，换拼法就失效。小变化呢？};
+\node[a,right=5mm of e3]{多数有效，少数会改错。能靠多练解决吗？};
+\node[a,right=5mm of e4]{只让练过的更准。以上都只用了 12 个椭球};
+\node[a,right=5mm of e5]{仍然有用，误差降幅还变大了};
+\end{tikzpicture}
+\caption{实验思路。左侧是每一步要回答的问题，右侧是得到的答案和留下的疑问。}\label{fig:road}
+\end{figure}
+
+\section{方法}\label{sec:method}
+\subsection{物体与图像}
+每个物体由 12 个椭球组成，每个椭球对应一个部件，例如一条椅腿或一根靠背横条。一个椭球用 9 个数表示：3 个数表示中心位置，6 个数表示大小和朝向。因此一个物体就是一个 $12\times 9=108$ 维的向量，归一化后记为 $x$。颜色和不透明度固定，图像是 $32\times 32$ 的灰度图，相机为已知的正交相机。
+
+渲染函数记为 $R(x)$，输入照片记为 $I$。训练集由程序随机生成，包括椅子、桌子、置物架各 256 件，共 768 件。椅子有宽度、深度、座高等 7 个随机比例。
+
+\subsection{小网络怎样学习先验}
+训练方式与扩散模型\cite{ho2020,song2021}相同：给正常物体的参数加上随机噪声，让网络猜出加了什么噪声。训练目标为
+\begin{equation}
+\min_\theta\ \mathbb{E}\,\big\|\epsilon_\theta(x+\sigma\epsilon,\ \log\sigma)-\epsilon\big\|_2^2,\qquad \epsilon\sim\mathcal N(0,\mathrm{Id}),
+\end{equation}
+其中 $\sigma$ 是噪声强度。网络猜得准，就意味着它知道正常形状是什么样、当前形状偏离了多少。网络是一个三层的全连接网络，约 7.9 万个参数，训练 1600 步。它只接触三维参数，训练时不看图像，也不知道物体类别。
+
+重建时，把当前形状送入网络，将预测噪声取反，就得到一个“朝正常形状移动”的建议
+\begin{equation}
+d=-s\,\sigma_k\,\epsilon_\theta(x,\log\sigma_k),
+\end{equation}
+其中 $s$ 是先验强度，$\sigma_k$ 在 24 步中从 0.38 逐步降到 0.07。需要说明的是，这里只借用了扩散模型的去噪方向做优化，并没有从噪声开始逐步生成物体。
+
+\subsection{怎样把先验与照片结合}
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small,box/.style={draw=#1,fill=#1!7,rounded corners=2.5pt,line width=.8pt,align=center,inner sep=5pt,minimum height=1.15cm},ar/.style={-{Stealth[length=2.3mm]},line width=.9pt,color=mut}]
+\node[box=mut,minimum width=2.5cm](x){当前形状 $x$\\\footnotesize 12 个椭球};
+\node[box=blu,minimum width=3.4cm,above right=4mm and 11mm of x](net){小网络\\\footnotesize 像不像正常家具？};
+\node[box=ora,minimum width=3.4cm,below right=4mm and 11mm of x](ren){渲染并对比照片\\\footnotesize 和输入差多少？};
+\node[box=zju,minimum width=3.3cm,right=54mm of x](sol){联合求解 $v^*$\\\footnotesize 照片看得清的听照片\\\footnotesize 看不清的听先验};
+\node[box=mut,minimum width=2.2cm,right=9mm of sol](new){$x\leftarrow x+v^*$};
+\draw[ar](x.north)|-(net.west);\draw[ar](x.south)|-(ren.west);
+\draw[ar](net.east)-|node[above,pos=.25]{建议 $d$}(sol.north);
+\draw[ar](ren.east)-|node[below,pos=.25]{误差 $r,\ J$}(sol.south);
+\draw[ar](sol)--(new);
+\draw[ar](new.south)--++(0,-2.05)-|node[below,pos=.25]{重复 24 步}([xshift=-7mm]x.south);
+\end{tikzpicture}
+\caption{一次更新的流程。小网络的参数在重建时固定，被修改的是椭球参数。}\label{fig:pipeline}
+\end{figure}
+
+整个流程见 \fig{fig:pipeline}。记当前渲染误差 $r=R(x)-I$，$J$ 是渲染图像对椭球参数的导数。若参数移动 $v$，新的误差约为 $r+Jv$。我们希望这一步既接近先验建议，又能减小照片误差：
+\begin{equation}
+v^*=\arg\min_v\ \|v-d\|_2^2+\lambda\|r+Jv\|_2^2
+\;=\;P\,d-\lambda P J^\top r,\qquad P=(\mathrm{Id}+\lambda J^\top J)^{-1},\label{eq:solve}
+\end{equation}
+其中 $\lambda=100$。矩阵 $P$ 起到筛选作用：如果某个方向的移动会明显改变图像，说明照片看得清，先验建议就被压低；如果几乎不改变图像（例如沿视线前后移动），先验建议就被保留。去掉 $d$ 就得到“\textbf{不用先验}”的对照方法，它使用相同的起点、相同的求解器和相同的步数。
+
+\subsection{怎样评价}\label{sec:metric}
+重建只使用一张（单视角）或两张（双视角）照片，评价则用另外四个没有参与重建的视角。\textbf{误差}指这四个视角的像素均方误差，文中统一乘以 1000，越低越好。在鲁棒性实验中还统计两个比例，都以同一把椅子“不用先验”的结果为基准：
+\begin{itemize}
+\item \textbf{修复率}：误差降到一半或更低的椅子所占比例；
+\item \textbf{变差率}：误差增加 10\% 以上的椅子所占比例，即先验帮了倒忙。
+\end{itemize}
+
+\section{验证直觉：同规则生成的新物体}\label{sec:base}
+\motive{先在最有利的条件下检验直觉。测试物体与训练物体由同一套规则生成，只是随机尺寸不同。如果先验在这里都没有用，就没有必要继续研究。}
+
+测试集是椅子、桌子、置物架各 12 件，共 36 件新物体。每件使用两组相机，网络用两个随机种子各训练一次，先验强度 $s=0.18$。除了比较是否使用先验，我们还比较了几种结合方式，结果见 \tab{tab:base}。
+
+\begin{table}[!htbp]\centering\small
+\caption{36 件同规则新物体的新视角误差（MSE $\times 1000$）}\label{tab:base}
+\begin{tabular}{lcc}\toprule
+方法 & 单视角 & 双视角\\\midrule
+梯度下降，不用先验 & 5.779 & 0.5737\\
+梯度下降 + 直接加入先验 & 2.097 & 0.4392\\
+梯度下降 + 经 $P$ 筛选的先验 & 1.214 & 0.0894\\
+联合求解，不用先验 & 5.710 & 0.3355\\
+\best{联合求解 + 先验（式~\ref{eq:solve}）} & \best{0.877} & \best{0.0131}\\\bottomrule
+\end{tabular}
+\end{table}
+
+求解器相同时，加入先验使误差在单视角下降低 84.6\%，在双视角下降低 96.1\%。\fig{fig:pairs} 显示，这种改善并不是由少数物体带来的：单视角下 36 件全部改善，双视角下改善了 35 件。与“只筛选先验”的做法相比，联合求解还使误差分别降低 27.8\% 和 85.3\%。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.93\linewidth]{pairs_zh.png}
+\caption{每个点代表一件物体。落在浅蓝色区域表示先验让误差变小，离斜线越远，改善越大。两轴均为对数刻度，单位为 MSE $\times 1000$。}\label{fig:pairs}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.90\linewidth]{main_zh.png}
+\caption{单视角重建示例，每类取第一件测试物体。不用先验时，桌腿和置物架两侧有明显的位置误差；加入先验后误差大幅减小。误差图越亮，像素误差越大；图下数字是四个新视角的平均误差。}\label{fig:main}
+\end{figure}
+
+\finding{直觉成立。对同规则生成的新物体，小网络能有效补全看不见的深度，并且应当与照片误差联合求解。}
+
+不过，原项目的跨类别测试已经出现了警告信号。网络从未见过的长凳和梯子，结果并不稳定：单视角下，长凳的误差从 39.98 升到 42.38；梯子起点较好时，误差从 1.91 升到 24.34（先验强度 0.18）。这说明先验可能会帮倒忙，也促使我们继续研究它的鲁棒性。
+
+\section{鲁棒性实验}
+以下五组实验都测试单视角和双视角两种输入。实验二至五的椅子种类、测试数量和判定标准在查看结果之前写定，之后没有改动。
+
+\FloatBarrier
+\subsection{实验一：可信度开关}
+\motive{先验遇到陌生物体时会帮倒忙，而实际使用时往往不知道物体是否陌生。能否让系统自己发现“这个东西我没见过”，并少听先验的建议？}
+
+\textbf{做法。}形状越陌生，网络通常越“惊讶”，预测出的噪声越大。用噪声预测的均方根 $u$ 衡量惊讶程度，用 180 件熟悉类别的新物体确定正常范围的上限 $q_\sigma$（99\% 分位数），再给先验乘上一个权重：
+\begin{equation}
+w=\big[\min(1,\ q_\sigma/u)\big]^4,\qquad v=P(w\,d)-\lambda PJ^\top r.
+\end{equation}
+惊讶程度正常时 $w=1$，结果不变；超出范围后 $w$ 迅速减小，逐渐退回只听照片。同时，更新前把椭球编号与训练类别对齐，避免因编号不同造成误判。先验强度在验证集上重新选为 $s=0.35$，此后不再改动。长凳和梯子只用于测试。“起点较好”指从该类别的平均形状出发，“起点较差”指从椅子、桌子或置物架的平均形状出发。
+
+\begin{table}[!htbp]\centering\small
+\caption{实验一的新视角误差（MSE $\times 1000$）}\label{tab:trust}
+\begin{tabular}{l ccc @{\hspace{2em}} ccc}\toprule
+& \multicolumn{3}{c}{单视角} & \multicolumn{3}{c}{双视角}\\\cmidrule(r{1.6em}){2-4}\cmidrule{5-7}
+测试物体 & 不用先验 & 总是用 & 加开关 & 不用先验 & 总是用 & 加开关\\\midrule
+熟悉的三类家具 & 5.71 & 0.46 & \best{0.46} & 0.336 & 0.007 & \best{0.007}\\
+梯子，起点较好 & 1.91 & \bad{33.37} & \best{1.88} & 0.155 & \bad{2.095} & \best{0.154}\\
+长凳，起点较好 & 1.50 & 1.32 & \best{1.02} & 0.250 & 0.126 & \best{0.122}\\
+梯子，起点较差 & 70.10 & \best{40.60} & 69.62 & 15.44 & \best{15.19} & 15.48\\
+长凳，起点较差 & 39.98 & 43.54 & \best{39.68} & 62.50 & \best{60.99} & 62.72\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.9\linewidth]{trust_zh.png}
+\caption{实验一的结果。横轴为误差相对“不用先验”的倍数：$1\times$ 表示没有变化，越靠左越好。梯子起点较好时，开关避免了先验造成的严重破坏，且不影响熟悉的家具。}\label{fig:trust}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.84\linewidth]{ladder_zh.png}
+\caption{先验帮倒忙的例子（单视角，起点较好）。网络没有见过梯子，把横档推向了错误的位置；加开关后基本恢复正常。图中是误差变化幅度居中的一件。}\label{fig:ladder}
+\end{figure}
+
+\finding{开关能避免先验对陌生物体的大部分伤害，单双视角都是如此，对熟悉物体几乎没有影响。代价是有时会误关有用的先验：梯子起点较差、只有一张照片时，先验本可把误差从 70.10 降到 40.60，却被开关关掉了。}
+
+\FloatBarrier
+\subsection{实验二：换成不同的椅子}
+\motive{长凳和梯子只有两类，无法看出先验从哪里开始失效。这里固定为椅子，逐步改变尺寸、形状和部件拼法，寻找有效与失效的界限。}
+
+\textbf{做法。}网络不重新训练，沿用实验一的强度和开关。设计 16 种新椅子，每种 100 把，并用 100 把熟悉的椅子作对照，见 \fig{fig:gal2}。按变化方式分为三组：\textbf{比例变化}（6 种）、\textbf{歪斜}（4 种）和\textbf{换拼法}（6 种）。分组是看到结果后为便于叙述而加的。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.94\linewidth]{exp2_gallery_zh.png}
+\caption{实验二的椅子。第一行为熟悉的椅子和 5 种比例变化；第二行为短一条腿（也属于比例变化）和 4 种歪斜；第三行为 6 种换拼法。}\label{fig:gal2}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\caption{实验二的修复率 / 变差率}\label{tab:exp2}
+\begin{tabular}{lcccc}\toprule
+& \multicolumn{2}{c}{单视角} & \multicolumn{2}{c}{双视角}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+椅子 & 先验 & 先验 + 开关 & 先验 & 先验 + 开关\\\midrule
+熟悉的椅子 & 99\% / 0\% & 99\% / 0\% & 95\% / 3\% & 95\% / 3\%\\
+比例变化（6 种） & 64\% / 7\% & 60\% / 1\% & 62\% / 5\% & 60\% / 3\%\\
+歪斜（4 种） & 29\% / 31\% & 26\% / 20\% & 52\% / 14\% & 48\% / 8\%\\
+换拼法（6 种） & 2\% / \bad{64\%} & 0\% / 12\% & 4\% / 33\% & 0\% / 8\%\\\midrule
+\textbf{16 种合计} & \textbf{32\% / 34\%} & \textbf{29\% / 10\%} & \textbf{38\% / 18\%} & \textbf{35\% / 6\%}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.97\linewidth]{exp2_rates_zh.png}
+\caption{每种椅子的修复率（蓝）和变差率（橙），颜色越深数值越大。每组左列只用先验，右列加入开关。从上到下，椅子与训练数据的差别大致由小到大，先验也由修复为主变成帮倒忙为主。}\label{fig:rates}
+\end{figure}
+
+\fig{fig:rates} 显示，变化不大时先验很可靠，例如短一条腿的椅子在单视角下修复率为 81\%。尺寸越界越多，修复率越低：超出 1.5、2、3 倍时分别为 65\%、41\% 和 18\%。最值得注意的是“座面换拼法”：座面仍由 4 条椭球组成，只是从左右走向改成前后走向，外观很接近，修复率却从 99\% 降到 6\%。这说明网络记住的主要是\textbf{部件的拼法}，而不是椅子的整体外观。\fig{fig:cases} 给出了四个例子。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.64\linewidth]{exp2_cases_zh.png}
+\caption{实验二的单视角重建示例。每种取“用先验与不用先验的误差之比”居中的一把。短一条腿能被修复；有扶手时靠背被改乱，开关能挡住；靠背侧歪时先验把靠背推向相反方向，开关没能挡住。}\label{fig:cases}
+\end{figure}
+
+\finding{只改比例时先验仍然有用，换了拼法就会帮倒忙。开关把单视角的总体变差率从 34\% 降到 10\%，多给一张照片也能把它降到 18\%。但开关不能让先验学会新拼法，也难以发现“看着不陌生”的错误：靠背侧歪时，变差率只从 75\% 降到 59\%。}
+
+\FloatBarrier
+\subsection{实验三：椅子轻微变形}\label{sec:exp3}
+\motive{实验二的一些变化较大，失败并不意外。实际中更常见的是同一类物体的小差别。如果网络只见过标准椅子，它能否应对没见过的轻微变形？}
+
+\textbf{做法。}沿用原项目的小网络结构和训练方法，但只用 768 把原版椅子训练，再测试 10 种从未见过的变形，每种 100 把（\fig{fig:gal3}）。所有方法从原版椅子的平均形状出发，先验强度用原版椅子重新选定。由于训练集、起点和强度都与实验二不同，两个实验的误差不能直接比较。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{exp3_gallery_zh.png}
+\caption{原版椅子与 10 种轻微变形。上排为斜视图，下排为正后方视图。为便于辨认，图中使用 48 个椭球的版本，实验三使用 12 个。}\label{fig:gal3}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\caption{实验三的主要结果（误差为 MSE $\times 1000$）}\label{tab:exp3}
+\begin{tabular}{llcccc}\toprule
+测试椅子 & 输入 & 不用先验 & 用先验 & 误差变化 & 修复率 / 变差率\\\midrule
+原版 & 单视角 & 8.96 & 0.13 & $-99\%$ & 100\% / 0\%\\
+ & 双视角 & 0.352 & 0.003 & $-99\%$ & 99\% / 0\%\\\midrule
+\textbf{10 种变形平均} & 单视角 & \textbf{11.21} & \textbf{5.92} & $\mathbf{-47\%}$ & \textbf{66\% / 18\%}\\
+ & 双视角 & \textbf{1.818} & \textbf{1.309} & $\mathbf{-28\%}$ & \textbf{74\% / 8\%}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.95\linewidth]{exp3_change_zh.png}
+\caption{10 种变形的逐项结果，右侧为误差变化。单视角下有 8 种变好、2 种变差；双视角下 10 种的平均误差全部下降。}\label{fig:exp3}
+\end{figure}
+
+先验对 10 种变形中的 8 种有明显帮助，说明它不只是记住了训练过的椅子。例外是靠背侧歪（$+75\%$）和整体侧倾（$+32\%$）：只有一张照片时，先验会把它们往错误的方向改。多给一张照片后，这两种的误差也分别比不用先验低 37\% 和 17\%。
+
+\finding{只练标准椅子，先验也能应对多数轻微变形，但单视角下存在明显的失败情况。照片看不清的地方，先验只能靠猜；照片越充分，猜错越少。}
+
+\FloatBarrier
+\subsection{实验四：训练时加入变形}
+\motive{实验三的失败可能是因为网络见得太少。一个自然的改进是让它多练几种变形。关键在于，这样做能否帮助它应对\emph{仍然没练过}的变形？}
+
+\textbf{做法。}把 10 种变形分成两部分：歪腿、靠背侧歪、短腿、整体尺寸、横条翘起、前腿外张这 6 种可用于训练；靠背扭转、座面倾斜、整体侧倾、靠背后仰这 4 种始终只用于测试。训练集总数固定为约 2 万把，逐步加入 0、2、4、6 种变形。
+
+为了学习更多样的数据，网络换成约 180 万参数的 Transformer\cite{vaswani2017}。它把每个椭球当作一个“词”，通过注意力机制学习椭球之间的关系，并能用同一种结构处理不同数量的椭球，便于接下来的实验五。训练目标仍是预测噪声，求解方法也不变。每种设置用三个随机种子各训练一次。
+
+\begin{table}[!htbp]\centering\small
+\caption{训练多样性的影响（单视角 / 双视角）}\label{tab:exp4}
+\begin{tabular}{cccc}\toprule
+训练时加入几种变形 & 训练用的 6 种：误差 & 没练过的 4 种：误差 & 没练过的 4 种：变差率\\\midrule
+不用先验 & 9.48 / 1.575 & 13.80 / 2.181 & ---\\
+0 & 3.23 / 0.976 & 7.40 / 1.442 & 16.5\% / 12.0\%\\
+2 & 2.24 / 1.033 & 7.32 / 1.420 & 4.5\% / 7.2\%\\
+4 & 1.45 / 0.982 & 7.63 / 1.407 & 6.5\% / 6.5\%\\
+6 & \best{1.22 / 0.936} & 7.64 / 1.396 & 7.3\% / 8.0\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.93\linewidth]{exp4_zh.png}
+\caption{训练时加入更多变形后，单视角下练过的变形越来越准，没练过的基本不变。虚线为不用先验的误差。}\label{fig:exp4}
+\end{figure}
+
+单视角下，训练用的 6 种变形的误差从 3.23 降到 1.22，没练过的 4 种却始终在 7.3--7.7 之间。变差率有所下降，说明多练能减少一部分严重错误。双视角下，照片本身已提供较多信息，多练几乎没有额外好处。
+
+\textbf{为什么多练没有帮到新变形？}一个原因是先验会“认错”。\fig{fig:conf} 中，靠背后仰和靠背侧歪从输入视角看非常相似，换到侧面才能区分。我们事后用一个简单的统计模型追查（\tab{tab:conf}）：训练集包含侧歪时，后仰椅子的误差超过 12；只去掉侧歪，误差就降到 0.72。也就是说，网络见过侧歪，就会把后仰当成侧歪来修。Transformer 也有同样的现象，去掉侧歪后误差从 11.05 降到 4.91。给两张照片后，统计模型在这两种变形上的误差都降到 0.4 以下。
+
+\begin{figure}[!htbp]
+\begin{minipage}[c]{.54\linewidth}\centering
+\includegraphics[width=\linewidth]{confusion_zh.png}
+\caption{后仰与侧歪的混淆示意。两把椅子在输入视角下很接近，从侧面看却完全不同。}\label{fig:conf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.42\linewidth}\centering\small
+\captionof{table}{统计模型在后仰椅子上的单视角误差}\label{tab:conf}
+\begin{tabular}{lc}\toprule
+训练数据 & 误差\\\midrule
+只有原版 & 0.65\\
+原版 + 侧歪 & \bad{12.27}\\
+6 种都有 & \bad{12.08}\\
+6 种去掉侧歪 & \best{0.72}\\\bottomrule
+\end{tabular}
+\end{minipage}
+\end{figure}
+
+\finding{多练主要让练过的变形更准，对没练过的变形，平均误差没有明显改善。单张照片缺少的信息，不能只靠增加训练种类补回来。}
+
+\FloatBarrier
+\subsection{实验五：增加椭球数量}
+\motive{前面的物体只有 12 个椭球，而实际的 3DGS 场景需要多得多。椭球增加后，需要确定的参数也更多，先验是更有用，还是会失效？}
+
+\textbf{做法。}把椅子的每个部件沿长度切成 1、2、4 段，得到 12、24、48 个椭球，即 108、216、432 个待求参数。每种规模单独训练一个 Transformer，训练时都使用 6 种变形，测试没练过的 4 种。受训练时间限制，三种规模分别使用 3、2、1 个随机种子。
+
+\begin{table}[!htbp]\centering\small
+\caption{椭球数量的影响，没练过的 4 种变形（误差为 MSE $\times 1000$）}\label{tab:exp5}
+\begin{tabular}{clcccc}\toprule
+椭球数 & 输入 & 不用先验 & 用先验 & 误差降低 & 修复率 / 变差率\\\midrule
+12 & 单视角 & 13.80 & 7.64 & 45\% & 47\% / 7\%\\
+ & 双视角 & 2.181 & 1.396 & 36\% & 66\% / 8\%\\\midrule
+24 & 单视角 & 16.39 & 7.44 & 55\% & 54\% / 4\%\\
+ & 双视角 & 1.193 & 0.609 & 49\% & 69\% / 8\%\\\midrule
+48 & 单视角 & 17.53 & 7.04 & \best{60\%} & 62\% / 2\%\\
+ & 双视角 & 2.235 & 0.580 & \best{74\%} & 82\% / 2\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.93\linewidth]{exp5_zh.png}
+\caption{椭球数量对误差的影响。上方的百分比为相对“不用先验”的误差降幅。}\label{fig:exp5}
+\end{figure}
+
+椭球从 12 个增加到 48 个后，先验带来的误差降幅在单视角下从 45\% 升到 60\%，在双视角下从 36\% 升到 74\%。\fig{fig:recon} 展示了 48 个椭球的重建效果：不用先验时，座面和靠背容易扭曲；用先验后，整体结构更完整，但整体侧倾和靠背后仰仍有明显误差。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.95\linewidth]{exp5_recon_zh.png}
+\caption{48 个椭球的单视角重建，A、B 为两个新视角。每种取“用先验”误差居中的一把。其中原版、靠背扭转、靠背后仰这三把“不用先验”的误差约为同类平均的两倍，因此平均差距应以 \tab{tab:exp5} 为准。}\label{fig:recon}
+\end{figure}
+
+\finding{在测试范围内，椭球增多后先验仍然有用，误差降幅也更大。但这里只是把部件切得更细，椅子本身没有变复杂，不能直接推广到包含大量高斯的真实场景。}
+
+\FloatBarrier
+\section{讨论}
+\subsection{五个实验合在一起说明什么}
+\tab{tab:sum} 可以归纳为三点。
+
+\textbf{第一，先验的作用是补全，不是识别真相。}照片没有提供的信息，先验会按训练数据中常见的样子填补。物体确实符合这种样子时，结果很好；不符合时，它会给出看似合理但错误的形状。
+
+\begin{table}[!htbp]\centering\small
+\caption{五个鲁棒性实验的主要结果}\label{tab:sum}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.0cm}YY}\toprule
+实验 & 单视角 & 双视角\\\midrule
+一、可信度开关 & 梯子起点较好时，误差 1.91 被先验改成 33.37，加开关后为 1.88 & 0.155 被改成 2.095，加开关后为 0.154\\
+二、换成不同的椅子 & 变差率 34\%，加开关后 10\% & 变差率 18\%，加开关后 6\%\\
+三、椅子轻微变形 & 误差降低 47\%，10 种中有 2 种变差 & 误差降低 28\%，10 种平均误差都下降\\
+四、训练时加入变形 & 练过的明显更准，没练过的基本不变 & 几乎没有额外好处\\
+五、增加椭球数量 & 误差降幅从 45\% 增加到 60\% & 误差降幅从 36\% 增加到 74\%\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{第二，可靠性取决于“哪里不同”，而不只是“有多不同”。}改变比例的影响较小，改变部件拼法的影响很大。靠背侧歪这样的小变化也可能失败，因为它在单张照片中与另一种变形难以区分。
+
+\textbf{第三，照片与先验需要互相配合。}双视角下，绝对误差整体更低，先验帮倒忙的情况也更少。开关能在先验不可信时及时止损，但只有增加观测才能真正消除歧义。
+
+\subsection{一定要用神经网络吗}\label{sec:mix}
+为避免夸大神经网络的作用，我们还测试了一个很简单的统计先验：每类物体只用一个高斯分布描述。在同规则的新物体上，它的单、双视角误差为 0.110 和 0.0002，低于小网络的 0.464 和 0.0068（$s=0.35$）。在实验二的 16 种新椅子上，它的单视角修复率为 42\%、变差率为 22\%，也优于小网络的 32\% 和 34\%。
+
+原因是这些物体由少数几个随机尺寸生成，规律本身很简单。数据更复杂时，情况有所不同：同样使用 6 种变形训练时，Transformer 在没练过的变形上优于统计模型（单视角、12 个椭球为 7.64 对 10.57）。但只用原版椅子的统计模型加上开关，平均误差可以更低，为 6.31。因此，本文的证据支持“\textbf{学到的形状先验有用}”，但不能证明在这种简单数据上必须使用神经网络。
+
+\subsection{局限}
+\begin{itemize}
+\item 所有数据都是程序生成的低分辨率灰度图，相机已知，没有在真实照片上测试。
+\item “不用先验”是同一求解器关掉先验，不是官方 3DGS，因此不能说本方法优于官方 3DGS。
+\item 实验三至五只有椅子；长凳和梯子各只有 12 件。
+\item 24 和 48 个椭球的实验只测试了 Transformer 和统计类先验，没有测试原项目的小网络，且重复次数较少。
+\item 我们没有系统检索全部文献，不声称可信度开关或编号对齐是首次提出。
+\end{itemize}
+
+\section{结论}
+本项目从一个简单的直觉出发：照片太少时，用小网络学到的形状规律来补全三维高斯重建。在同规则生成的新物体上，这一直觉得到了有力支持，单视角和双视角误差分别降低 84.6\% 和 96.1\%。
+
+鲁棒性实验进一步划出了它的适用范围。先验能应对比例变化和多数轻微变形，在更多椭球下仍然有效；但它会受训练时见过的部件拼法限制，遇到新拼法或有歧义的变形时，可能把结果改得更差。可信度开关能减少这类伤害，增加一张照片则能从根本上减少歧义。简言之，\textbf{小型生成先验可以帮助稀疏视角重建，但使用时必须知道它什么时候不可信。}
+
+后续最值得做的三件事是：在真实照片上测试；用椅子、桌子和置物架共同训练更多样的先验；让系统在先验不可信时主动建议补拍一个角度。
+
+\section*{分工与代码}
+\addcontentsline{toc}{section}{分工与代码}
+基础框架由队友完成，包括椭球渲染器、小网络先验、联合求解方法和 \sect{sec:base} 的实验。本人完成五组鲁棒性实验的设计、实现与分析，以及本报告的撰写。代码、逐样本数据和复现命令见 \url{https://github.com/Nak-boost/3dgs-score-guidance}，其中鲁棒性实验位于 \texttt{feature/chair-robustness} 分支。
+
+{\small\setstretch{1.1}\bibliographystyle{unsrt}\bibliography{ref}}
+\end{document}
